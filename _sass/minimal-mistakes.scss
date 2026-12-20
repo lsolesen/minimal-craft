@@ -6,7 +6,6 @@
 @use "sass:meta";
 @forward "minimal-craft";
 
-/* Classic Minimal Mistakes Breakpoints */
 $small: 600px !default;
 $medium: 768px !default;
 $medium-wide: 900px !default;
@@ -14,7 +13,6 @@ $large: 1024px !default;
 $x-large: 1280px !default;
 $max-width: $x-large !default;
 
-/* Classic Minimal Mistakes Typography */
 $doc-font-size: 16px !default;
 $default-sans-serif: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
 $default-serif: Georgia, Times, serif !default;
@@ -43,7 +41,6 @@ $h-size-4: 1.0625em !default;
 $h-size-5: 1.03125em !default;
 $h-size-6: 1em !default;
 
-/* Classic Minimal Mistakes Colors */
 $gray: #7a8288 !default;
 $dark-gray: color.mix(#000, $gray, 50%) !default;
 $darker-gray: color.mix(#000, $gray, 60%) !default;
@@ -77,7 +74,6 @@ $yiq-contrasted-dark-default: $dark-gray !default;
 $yiq-contrasted-light-default: #ffffff !default;
 $yiq-contrasted-threshold: 175 !default;
 
-/* Classic Misc Variables */
 $right-sidebar-width-narrow: 200px !default;
 $right-sidebar-width: 280px !default;
 $right-sidebar-width-wide: 360px !default;
@@ -87,7 +83,6 @@ $nav-height: 2em !default;
 $nav-toggle-height: 2rem !default;
 $global-transition: all 0.2s ease-in-out !default;
 
-/* Classic Placeholders & Functions */
 %tab-focus {
   outline: 2px solid var(--mc-accent, #{$focus-color});
   outline-offset: 2px;
@@ -122,10 +117,8 @@ $global-transition: all 0.2s ease-in-out !default;
   }
 }
 
-/* Classic Mixins */
 @mixin clearfix {
   clear: both;
-
   &::after {
     clear: both;
     content: "";
@@ -135,29 +128,19 @@ $global-transition: all 0.2s ease-in-out !default;
 
 @mixin breakpoint($query) {
   @if meta.type-of($query) == "number" {
-    @media (min-width: #{$query}) {
-      @content;
-    }
+    @media (min-width: #{$query}) { @content; }
   } @else if meta.type-of($query) == "list" and list.length($query) == 2 {
     $first: list.nth($query, 1);
     $second: list.nth($query, 2);
     @if meta.type-of($first) == "number" and meta.type-of($second) == "number" {
-      @media (min-width: #{$first}) and (max-width: #{$second}) {
-        @content;
-      }
+      @media (min-width: #{$first}) and (max-width: #{$second}) { @content; }
     } @else {
-      @media (#{$first}: #{$second}) {
-        @content;
-      }
+      @media (#{$first}: #{$second}) { @content; }
     }
   } @else if meta.type-of($query) == "string" {
-    @media #{$query} {
-      @content;
-    }
+    @media #{$query} { @content; }
   } @else {
-    @media (#{$query}) {
-      @content;
-    }
+    @media (#{$query}) { @content; }
   }
 }
 

@@ -1,5 +1,5 @@
 /*!
- * Minimal Craft 1.0.0 — Zero-jQuery Vanilla JS Core
+ * Minimal Craft 1.0.1 — Zero-jQuery Vanilla JS Core
  * Built on Minimal Mistakes (MIT License)
  */
 (() => {
@@ -20,7 +20,7 @@
     });
   }
 
-  // 2. Greedy Navigation (ResizeObserver)
+  // 2. Greedy Navigation (ResizeObserver — works with both Minimal Craft & legacy MM masthead.html)
   const nav = document.getElementById('site-nav');
   if (nav) {
     const visible = nav.querySelector('.visible-links');
@@ -28,12 +28,25 @@
     const toggle = nav.querySelector('.greedy-nav__toggle');
     const breaks = [];
 
+    const getAvailableWidth = () => {
+      let used = 32; // safety buffer
+      Array.from(nav.children).forEach((child) => {
+        if (child === visible || child === hidden) return;
+        if (child === toggle) {
+          // Always reserve room for the hamburger toggle when needed
+          used += (child.offsetWidth || 44) + 12;
+          return;
+        }
+        if (!child.classList.contains('hidden')) {
+          used += child.offsetWidth + 12;
+        }
+      });
+      return Math.max(0, nav.clientWidth - used);
+    };
+
     const updateNav = () => {
       if (!visible || !hidden || !toggle) return;
-      const logoW = nav.querySelector('.site-logo')?.offsetWidth || 0;
-      const titleW = nav.querySelector('.site-title')?.offsetWidth || 0;
-      const actionsW = nav.querySelector('.masthead__actions')?.offsetWidth || 0;
-      const available = nav.clientWidth - logoW - titleW - actionsW - 48;
+      const available = getAvailableWidth();
 
       while (visible.scrollWidth > available && visible.children.length > 0) {
         breaks.push(visible.scrollWidth);
@@ -72,26 +85,45 @@
     } else {
       window.addEventListener('resize', updateNav);
     }
+    window.addEventListener('load', updateNav);
     updateNav();
   }
 
-  // 3. Search Overlay + Cmd/Ctrl+K
+  // 3. Search Overlay + Toggle Open/Close + Cmd/Ctrl+K + Fallback Close Button
   const searchPanel = document.querySelector('.search-content');
-  const openSearch = () => {
+  const searchToggles = [...document.querySelectorAll('.search__toggle')];
+
+  const setSearchState = (open) => {
     if (!searchPanel) return;
-    searchPanel.classList.add('is--visible');
-    searchPanel.setAttribute('aria-hidden', 'false');
-    document.dispatchEvent(new CustomEvent('mc:search-open'));
-    setTimeout(() => searchPanel.querySelector('input')?.focus(), 60);
-  };
-  const closeSearch = () => {
-    if (!searchPanel) return;
-    searchPanel.classList.remove('is--visible');
-    searchPanel.setAttribute('aria-hidden', 'true');
+    searchPanel.classList.toggle('is--visible', open);
+    searchPanel.setAttribute('aria-hidden', String(!open));
+    searchToggles.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.dispatchEvent(new CustomEvent('mc:search-open'));
+      setTimeout(() => searchPanel.querySelector('input')?.focus(), 60);
+    }
   };
 
-  document.querySelectorAll('.search__toggle').forEach((btn) => btn.addEventListener('click', openSearch));
-  document.querySelector('.search__close')?.addEventListener('click', closeSearch);
+  const openSearch = () => setSearchState(true);
+  const closeSearch = () => setSearchState(false);
+
+  if (searchPanel && !searchPanel.querySelector('.search__close')) {
+    const wrap = searchPanel.querySelector('.search-content__inner-wrap') || searchPanel;
+    const hdr = document.createElement('div');
+    hdr.className = 'search-content__header';
+    hdr.innerHTML = '<span class="search-content__title"></span><button type="button" class="search__close" aria-label="Close search"><span>&times;</span> <kbd>Esc</kbd></button>';
+    wrap.prepend(hdr);
+  }
+
+  searchToggles.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const isOpen = searchPanel?.classList.contains('is--visible');
+      setSearchState(!isOpen);
+    })
+  );
+
+  searchPanel?.querySelector('.search__close')?.addEventListener('click', closeSearch);
   searchPanel?.addEventListener('click', (e) => {
     if (e.target === searchPanel) closeSearch();
   });
@@ -99,12 +131,8 @@
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (searchPanel?.classList.contains('is--visible')) {
-        closeSearch();
-      } else {
-        openSearch();
-      }
-    } else if (e.key === 'Escape') {
+      setSearchState(!searchPanel?.classList.contains('is--visible'));
+    } else if (e.key === 'Escape' && searchPanel?.classList.contains('is--visible')) {
       closeSearch();
     }
   });

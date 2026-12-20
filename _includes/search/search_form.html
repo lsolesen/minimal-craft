@@ -3,7 +3,7 @@
 <div class="search-content__inner-wrap">
   <div class="search-content__header">
     <span class="search-content__title">{{ site.data.ui-text[locale].search_label | default: "Search" }}</span>
-    <button type="button" class="search__close" aria-label="Close search">&times;</button>
+    <button type="button" class="search__close" aria-label="Close search"><span>&times;</span> <kbd>Esc</kbd></button>
   </div>
   {%- case search_provider -%}
   {%- when "pagefind" -%}

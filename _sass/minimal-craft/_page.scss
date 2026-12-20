@@ -1,10 +1,11 @@
+/* Hero Banner */
 .page__hero { position: relative; margin-bottom: 1.5rem; }
 .page__hero-image { width: 100%; max-height: 520px; object-fit: cover; }
 
 .page__hero--overlay {
   position: relative;
   overflow: hidden;
-  padding: clamp(3rem, 7vw, 6rem) var(--mc-gutter);
+  padding: clamp(2.4rem, 5vw, 4.25rem) var(--mc-gutter);
   color: #ffffff;
   background-color: #0f172a;
 }
@@ -33,12 +34,20 @@
 .page__hero--overlay .page__meta a { color: #ffffff; }
 
 .page__hero--overlay .page__title {
-  max-width: 22ch;
+  max-width: 34ch;
+  text-wrap: pretty;
+  margin-bottom: 0.75rem;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
-.page__hero--overlay .page__lead { max-width: 60ch; font-size: var(--mc-text-lg); opacity: 0.94; }
-.page__hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.page__hero--overlay .page__lead {
+  max-width: 66ch;
+  font-size: var(--mc-text-lg);
+  opacity: 0.94;
+  margin-bottom: 1.1rem;
+}
+
+.page__hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 
 .page__hero-caption {
   position: absolute;
@@ -54,6 +63,7 @@
 
 .page__hero-caption a { color: #ffffff; }
 
+/* Article Header & Meta */
 .page__header, .page__header-modern { margin-bottom: 2rem; }
 
 .page__eyebrow {
@@ -99,6 +109,7 @@
 .page__meta-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 .page__meta-sep::before { content: "·"; font-weight: 700; }
 
+/* Body Grid (Minimal Craft single.html & single-modern.html) */
 .page__body-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -106,28 +117,64 @@
   align-items: start;
 }
 
-@media (min-width: 1120px) {
-  .page__body-grid.has-toc { grid-template-columns: minmax(0, 1fr) var(--mc-toc-width); }
+@media (min-width: 1024px) {
+  .page__body-grid.has-toc {
+    grid-template-columns: minmax(0, 1fr) var(--mc-toc-width);
+  }
 }
 
-.page__content { min-width: 0; max-width: var(--mc-content-width); }
+.page__content {
+  min-width: 0;
+  max-width: var(--mc-content-width);
+}
+
 .page__body-grid.has-toc .page__content { max-width: 100%; }
 
-.sidebar__right { display: none; }
-@media (min-width: 1120px) {
-  .sidebar__right { display: block; }
+/* Right Sidebar TOC — Modern Grid & Legacy Minimal Mistakes single.html Support */
+.sidebar__right {
+  margin-bottom: 1.75rem;
+}
+
+/* Hide desktop sidebar__right on mobile ONLY when a mobile collapsible-toc is rendered */
+.page__body-grid > .sidebar__right {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .page__body-grid > .sidebar__right {
+    display: block;
+    margin-bottom: 0;
+  }
+
   .sidebar__right.sticky {
     position: sticky;
     top: calc(var(--mc-masthead-height) + 1.5rem);
     max-height: calc(100dvh - var(--mc-masthead-height) - 3rem);
     overflow-y: auto;
   }
+
+  /* Legacy Minimal Mistakes DOM where <aside class="sidebar__right"> lives INSIDE <section class="page__content"> */
+  .page__content:has(> .sidebar__right) {
+    position: relative;
+    max-width: 100%;
+    padding-inline-end: calc(var(--mc-toc-width) + 2.5rem);
+  }
+
+  .page__content > .sidebar__right {
+    float: inline-end;
+    width: var(--mc-toc-width);
+    margin-inline-end: calc(-1 * (var(--mc-toc-width) + 2.5rem));
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
 }
 
+/* Modern Single Layout Centering */
 .single-modern-wrap { display: block !important; }
 .page--modern > .page__inner-wrap { max-width: 1040px; margin-inline: auto; }
 .page--modern .page__header-modern { max-width: 780px; }
 
+/* Footer Meta, Taxonomy & Share */
 .page__footer-meta {
   display: block;
   margin-top: 2.5rem;

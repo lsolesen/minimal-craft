@@ -1,81 +1,13 @@
-# Minimal Craft — Reference Configuration (Jekyll 4+ / GitHub Actions)
-# All standard Minimal Mistakes settings remain supported.
-
-locale                   : "da-DK"
-title                    : "Minimal Craft"
-title_separator          : "–"
-subtitle                 : ""
-name                     : "Your Name"
-description              : "A modern, fast Jekyll 4 site built with Minimal Craft."
-url                      : "https://example.com"
-baseurl                  : ""
-
-# Appearance & Modern UX
-theme_skin               : "default" # default | nordic | editorial | ocean | forest | sunrise | plum | dark
-theme_toggle             : true      # Light/Dark toggle in header (respects prefers-color-scheme)
-sticky_masthead          : true      # Sticky glassmorphic topbar
-reading_progress         : true      # Pure CSS reading progress indicator on articles
-view_transitions         : true      # Smooth page transitions (@view-transition)
-font_awesome             : true      # Set to false on new sites for 0 KB Font Awesome
+# Minimal Craft — Theme Defaults (loaded beneath your site's _config.yml in Jekyll 4)
+theme_skin               : "default"
+theme_toggle             : true
+sticky_masthead          : true
+reading_progress         : false
+view_transitions         : true
+font_awesome             : true
 enable_copy_code_button  : true
-
-# Content, Images & SEO
-image_cdn                : ""        # Optional, e.g. "https://res.cloudinary.com/<cloud>/image/fetch/"
-author_card              : false     # Inline author card in single (default true in single-modern)
-editorial_policy_url     : ""        # Optional, e.g. "/om/redaktionel-proces/"
+author_card              : false
 related_posts_limit      : 4
-breadcrumbs              : true
 words_per_minute         : 200
-date_format              : "%-d. %B %Y"
 currency                 : "DKK"
 default_tool_category    : "UtilityApplication"
-mathjax                  : false
-
-# Search: "pagefind" (recommended in GitHub Actions) or "lunr"
-search                   : true
-search_provider          : "lunr"
-
-# Optional data-driven badges on grid cards (matched against post.tags or post.badge)
-# card_badges:
-#   beregner:
-#     label: "Beregner"
-#     icon: "fas fa-calculator"
-#   test:
-#     label: "Test"
-#     icon: "fas fa-stopwatch"
-
-# Archives
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-
-# Markdown & Sass (Dart Sass)
-markdown: kramdown
-highlighter: rouge
-kramdown:
-  input: GFM
-  auto_ids: true
-
-sass:
-  sass_dir: _sass
-  style: compressed
-
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-feed
-  - jekyll-include-cache
-
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single-modern
-      read_time: true
-      show_date: true
-      share: true
-      related: true

@@ -1,17 +1,25 @@
 .search-content {
   display: none;
   position: fixed;
-  inset: 0;
+  top: var(--mc-masthead-height);
+  inset-inline: 0;
+  bottom: 0;
   z-index: 120;
-  background: color-mix(in oklch, var(--mc-bg) 94%, transparent);
+  background: color-mix(in oklch, var(--mc-bg) 96%, transparent);
   backdrop-filter: blur(12px);
   overflow-y: auto;
-  padding: clamp(1.5rem, 5vw, 4rem) var(--mc-gutter);
+  padding: clamp(1.25rem, 4vw, 2.75rem) var(--mc-gutter);
 }
 
 .search-content.is--visible { display: block; }
-.search-content__inner-wrap { width: min(100%, 760px); margin-inline: auto; }
-.search-content__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.search-content__inner-wrap { width: min(100%, 780px); margin-inline: auto; }
+
+.search-content__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
 
 .search-content__title {
   font-size: var(--mc-text-sm);
@@ -22,19 +30,48 @@
 }
 
 .search__close {
-  width: 38px;
-  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
   border-radius: var(--mc-radius-sm);
-  border: 1px solid var(--mc-border);
+  border: 1px solid var(--mc-border-strong);
   background: var(--mc-surface);
   color: var(--mc-heading);
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: var(--mc-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
+  transition: border-color var(--mc-transition), color var(--mc-transition), background var(--mc-transition);
 }
 
-.search-input { font-size: var(--mc-text-lg) !important; padding: 0.85rem 1.1rem !important; margin-bottom: 1.25rem; }
+.search__close:hover {
+  border-color: var(--mc-accent);
+  color: var(--mc-accent);
+  background: var(--mc-accent-soft);
+}
+
+.search-input {
+  font-size: var(--mc-text-lg) !important;
+  padding: 0.85rem 1.1rem !important;
+  margin-bottom: 1.25rem;
+}
+
 .results__found { font-size: var(--mc-text-sm); color: var(--mc-text-muted); margin-bottom: 1rem; }
+
+/* Clean up Google Custom Search (CSE) borders & background */
+.search-content .gsc-control-cse,
+.search-content .gsc-webResult.gsc-result,
+.search-content .gsc-results .gsc-imageResult {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.search-content .gsc-webResult.gsc-result:hover {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  border-radius: var(--mc-radius-sm);
+}
 
 :root {
   --pagefind-ui-primary: var(--mc-accent);

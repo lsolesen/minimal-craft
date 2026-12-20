@@ -1,10 +1,10 @@
 Gem::Specification.new do |spec|
   spec.name          = "minimal-craft"
-  spec.version       = "1.0.0"
+  spec.version       = "1.0.1"
   spec.authors       = ["Lars Olesen", "Michael Rose"]
 
   spec.summary       = "A modern, zero-jQuery Jekyll 4 theme built on Minimal Mistakes."
-  spec.homepage      = "https://github.com/YOUR-USERNAME/minimal-craft"
+  spec.homepage      = "https://github.com/lsolesen/minimal-craft"
   spec.license       = "MIT"
 
   spec.metadata["plugin_type"] = "theme"
