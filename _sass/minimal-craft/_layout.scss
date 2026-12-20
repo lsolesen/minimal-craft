@@ -15,17 +15,11 @@
     grid-template-columns: var(--mc-sidebar-width) minmax(0, 1fr);
   }
 
-  /* When there is NO left sidebar, center standard article pages cleanly */
-  #main:not(:has(> .sidebar)) > .page:not(.wide) {
-    width: 100%;
-    max-width: 1080px;
-    margin-inline: auto;
-  }
-
-  /* When there is neither left sidebar nor right TOC (and not wide), center the reading column */
-  #main:not(:has(> .sidebar)) > .page:not(.wide):not(:has(.sidebar__right)) > .page__inner-wrap {
-    max-width: 78ch;
-    margin-inline: auto;
+  /* Without left sidebar and without right TOC (and not wide):
+     stay aligned to the strong left rail (Logo, Hero, Breadcrumbs) with optimal reading width */
+  #main:not(:has(> .sidebar)) > .page:not(.wide):not(.page--modern):not(:has(.sidebar__right)) > .page__inner-wrap {
+    max-width: 820px;
+    margin-inline: 0;
   }
 }
 

@@ -156,3 +156,64 @@ dialog.mc-lightbox::backdrop {
 
 .section-title::before,
 .section-title::after { content: ""; flex: 1; height: 1px; background: var(--mc-border); }
+
+
+/* Legacy details.faq compatibility (same visual language as .mc-faq & .collapsible-toc) */
+details.faq:not(.mc-faq) {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  margin: 0.75rem 0;
+  overflow: hidden;
+  transition: border-color var(--mc-transition);
+}
+
+details.faq:not(.mc-faq)[open] {
+  border-color: var(--mc-border-strong);
+}
+
+details.faq:not(.mc-faq) > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.95rem 1.2rem;
+  font-weight: 700;
+  color: var(--mc-heading);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+details.faq:not(.mc-faq) > summary::-webkit-details-marker { display: none; }
+
+details.faq:not(.mc-faq) > summary h2,
+details.faq:not(.mc-faq) > summary h3,
+details.faq:not(.mc-faq) > summary h4 {
+  margin: 0;
+  font-size: var(--mc-text-base);
+  line-height: 1.35;
+}
+
+details.faq:not(.mc-faq) > summary::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--mc-text-muted);
+  border-bottom: 2px solid var(--mc-text-muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--mc-transition), border-color var(--mc-transition);
+  flex-shrink: 0;
+}
+
+details.faq:not(.mc-faq)[open] > summary::after {
+  border-color: var(--mc-accent);
+  transform: rotate(225deg) translateY(-2px);
+}
+
+details.faq:not(.mc-faq) > :not(summary) {
+  padding-inline: 1.2rem;
+}
+
+details.faq:not(.mc-faq) > :last-child {
+  padding-bottom: 1.1rem;
+}

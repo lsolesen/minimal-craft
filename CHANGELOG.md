@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3 (2026-12-20)
+
+- **Callout / Notice Padding & Headings:** Reset top/bottom margins on `:first-child`, `:last-child`, and all heading levels (`h1`–`h6`) inside `.notice*` and `.mc-callout` with balanced `1.25rem 1.5rem` padding.
+- **Collapsible TOC & FAQ Affordance:** Added FAQ-style hover state and an automatic CSS chevron indicator (`::after`) on `.collapsible-toc > summary` and legacy `details.faq` that rotates smoothly on `[open]`.
+- **Unified Left-Rail Article Alignment:** Aligned articles to the same left vertical axis as Logo, Hero, and Breadcrumbs (left-aligned `820px` reading column when no right TOC; full content column + sticky right TOC when TOC is active).
+- **Cohesive Content Column Footer:** Matched `footer.page__meta`, `.page__share`, and `.pagination` to the article column width (keeping `.page__related` full-width), scoped inline flex strictly to `p.page__meta` so footer taxonomy/date rows stack cleanly, and hid stray legacy `, ` separators between taxonomy pill chips.
+
+## 1.0.2 (2026-12-20)
+
+- **Exact Greedy Navigation (zero word clipping + smooth re-expand):** Rebuilt greedy nav measurement in `assets/js/main.js` and `_sass/minimal-craft/_masthead.scss` so `.visible-links` occupies the exact flex space between brand and action icons, measures every `<li>` with its real computed width/margins/gap (including after webfont load), immediately moves overflowing items into `.hidden-links`, and smoothly restores them one by one when the browser is widened again.
+
 ## 1.0.1 (2026-12-20)
 
 - **Dart Sass Compatibility Bridge:** Added legacy Minimal Mistakes variables, `clearfix`, `breakpoint()`, `em()`, and `yiq-contrasted` mixins to `_sass/minimal-mistakes.scss` so existing sites compile cleanly under Dart Sass.

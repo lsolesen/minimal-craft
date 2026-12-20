@@ -30,6 +30,7 @@
 .breadcrumbs a:hover { color: var(--mc-accent); text-decoration: underline; }
 .breadcrumbs .current { color: var(--mc-text); font-weight: 600; }
 
+/* Table of Contents */
 .toc {
   background: var(--mc-surface);
   border: 1px solid var(--mc-border);
@@ -76,36 +77,79 @@
   font-weight: 600;
 }
 
+/* Collapsible TOC (Wide & Mobile — FAQ-style clear expand/collapse affordance) */
 .collapsible-toc {
   margin: 0 0 1.75rem;
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius);
   background: var(--mc-surface);
   overflow: hidden;
+  transition: border-color var(--mc-transition), box-shadow var(--mc-transition);
+}
+
+.collapsible-toc:hover,
+.collapsible-toc[open] {
+  border-color: var(--mc-border-strong);
+  box-shadow: var(--mc-shadow-sm);
 }
 
 .collapsible-toc > summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.8rem 1rem;
+  padding: 0.9rem 1.2rem;
   font-size: var(--mc-text-sm);
   font-weight: 700;
   color: var(--mc-heading);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   user-select: none;
+  transition: background var(--mc-transition), color var(--mc-transition);
+}
+
+.collapsible-toc > summary:hover {
+  background: var(--mc-surface-muted);
 }
 
 .collapsible-toc > summary::-webkit-details-marker { display: none; }
-.collapsible-toc__chevron { margin-inline-start: auto; transition: transform var(--mc-transition); }
-.collapsible-toc[open] .collapsible-toc__chevron { transform: rotate(180deg); }
+
+/* Inline SVG chevron (Minimal Craft single.html) */
+.collapsible-toc__chevron {
+  margin-inline-start: auto;
+  color: var(--mc-text-muted);
+  transition: transform var(--mc-transition), color var(--mc-transition);
+}
+
+.collapsible-toc[open] .collapsible-toc__chevron {
+  transform: rotate(180deg);
+  color: var(--mc-accent);
+}
+
+/* Automatic CSS chevron fallback when legacy single.html omits the SVG icon */
+.collapsible-toc > summary:not(:has(.collapsible-toc__chevron))::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--mc-text-muted);
+  border-bottom: 2px solid var(--mc-text-muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--mc-transition), border-color var(--mc-transition);
+  flex-shrink: 0;
+}
+
+.collapsible-toc[open] > summary:not(:has(.collapsible-toc__chevron))::after {
+  border-color: var(--mc-accent);
+  transform: rotate(225deg) translateY(-2px);
+}
+
 .collapsible-toc .toc { border: 0; border-top: 1px solid var(--mc-border); border-radius: 0; }
 
-@media (min-width: 1120px) {
+@media (min-width: 1024px) {
   .collapsible-toc--mobile-only { display: none; }
 }
 
+/* Sidebar Nav List */
 .nav__list { font-size: var(--mc-text-sm); }
 .nav__list input[type="checkbox"], .nav__list label { display: none; }
 .nav__list ul { list-style: none; margin: 0; padding: 0; }
@@ -135,11 +179,12 @@
   font-weight: 600;
 }
 
+/* Post & Archive Pagination */
 .pagination {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--mc-border);
 }
@@ -151,7 +196,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 1rem;
+  padding: 0.65rem 1.1rem;
   font-size: var(--mc-text-sm);
   font-weight: 600;
   color: var(--mc-text);
@@ -173,6 +218,7 @@
 
 .pagination .disabled { opacity: 0.45; pointer-events: none; }
 
+/* Taxonomy Index Chips */
 .taxonomy__index {
   display: flex;
   flex-wrap: wrap;

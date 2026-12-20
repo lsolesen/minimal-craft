@@ -1,5 +1,5 @@
 /*!
- * Minimal Craft 1.0.1 — Zero-jQuery Vanilla JS Core
+ * Minimal Craft 1.0.2 — Zero-jQuery Vanilla JS Core
  * Built on Minimal Mistakes (MIT License)
  */
 (() => {
@@ -20,73 +20,160 @@
     });
   }
 
-  // 2. Greedy Navigation (ResizeObserver — works with both Minimal Craft & legacy MM masthead.html)
+  // 2. Greedy Navigation — exact measurement, never clips words, expands back cleanly
   const nav = document.getElementById('site-nav');
   if (nav) {
     const visible = nav.querySelector('.visible-links');
     const hidden = nav.querySelector('.hidden-links');
     const toggle = nav.querySelector('.greedy-nav__toggle');
-    const breaks = [];
+    const siteTitle = nav.querySelector('.site-title');
 
-    const getAvailableWidth = () => {
-      let used = 32; // safety buffer
-      Array.from(nav.children).forEach((child) => {
-        if (child === visible || child === hidden) return;
-        if (child === toggle) {
-          // Always reserve room for the hamburger toggle when needed
-          used += (child.offsetWidth || 44) + 12;
-          return;
+    if (visible && hidden && toggle) {
+      // Guarantee .visible-links gets the exact remaining flex width even if local CSS overrides margins
+      if (siteTitle) {
+        siteTitle.style.marginInlineEnd = '0';
+        siteTitle.style.marginRight = '0';
+      }
+      visible.style.flex = '1 1 0%';
+      visible.style.minWidth = '0';
+      visible.style.justifyContent = 'flex-end';
+      visible.style.overflow = 'hidden';
+
+      const getGap = (el) => {
+        const cs = getComputedStyle(el);
+        return parseFloat(cs.columnGap || cs.gap || 0) || 0;
+      };
+
+      const getItemOuterWidth = (item) => {
+        const cs = getComputedStyle(item);
+        const w = item.getBoundingClientRect().width;
+        const m = (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+        return Math.ceil(w + m);
+      };
+
+      const measureVisibleItems = () => {
+        const gap = getGap(visible);
+        const cs = getComputedStyle(visible);
+        const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const items = [...visible.children];
+        let total = pad;
+        items.forEach((item, idx) => {
+          const w = getItemOuterWidth(item);
+          if (w > 0) item.dataset.mcWidth = String(w);
+          total += w + (idx > 0 ? gap : 0);
+        });
+        return total;
+      };
+
+      const getAvailable = () => {
+        // clientWidth of .visible-links IS the exact space between brand and right-side buttons
+        return Math.floor(visible.getBoundingClientRect().width);
+      };
+
+      let lastToggleWidth = 44;
+      let rafId = 0;
+
+      const updateNav = () => {
+        const visibleGap = getGap(visible);
+        const navGap = getGap(nav);
+
+        if (!toggle.classList.contains('hidden')) {
+          const tw = getItemOuterWidth(toggle);
+          if (tw > 0) lastToggleWidth = tw;
         }
-        if (!child.classList.contains('hidden')) {
-          used += child.offsetWidth + 12;
+
+        // Step A: Collapse items into hamburger menu if they don't fully fit
+        let needed = measureVisibleItems();
+        let avail = getAvailable() - 8;
+
+        if (needed > avail && visible.children.length > 0) {
+          if (toggle.classList.contains('hidden')) {
+            toggle.classList.remove('hidden');
+            const tw = getItemOuterWidth(toggle);
+            if (tw > 0) lastToggleWidth = tw;
+            avail = getAvailable() - 8;
+          }
+
+          while (visible.children.length > 0 && needed > avail) {
+            const last = visible.lastElementChild;
+            const w = getItemOuterWidth(last);
+            if (w > 0) last.dataset.mcWidth = String(w);
+            hidden.prepend(last);
+            needed = measureVisibleItems();
+            avail = getAvailable() - 8;
+          }
+        } else if (hidden.children.length > 0) {
+          // Step B: Expand items back out into the topbar when browser grows wider
+          while (hidden.children.length > 0) {
+            const next = hidden.firstElementChild;
+            const nextW = parseFloat(next.dataset.mcWidth) || 120;
+            const isLastHidden = hidden.children.length === 1;
+            const bonus = isLastHidden ? (lastToggleWidth + navGap) : 0;
+            const currentNeeded = measureVisibleItems();
+            const candidateNeeded = currentNeeded + nextW + (visible.children.length > 0 ? visibleGap : 0);
+            const candidateAvail = getAvailable() + bonus - 12;
+
+            if (candidateNeeded <= candidateAvail) {
+              visible.append(next);
+              if (isLastHidden) {
+                toggle.classList.add('hidden');
+              }
+              // Verify real rendered width after restoring (handles font-size/weight differences)
+              const realNeeded = measureVisibleItems();
+              const realAvail = getAvailable() - 8;
+              if (realNeeded > realAvail) {
+                // Didn't quite fit once rendered — put it back cleanly
+                toggle.classList.remove('hidden');
+                const w = getItemOuterWidth(next);
+                if (w > 0) next.dataset.mcWidth = String(w);
+                hidden.prepend(next);
+                break;
+              }
+            } else {
+              break;
+            }
+          }
+        }
+
+        // Step C: Sync toggle visibility & dropdown state
+        const hasHidden = hidden.children.length > 0;
+        toggle.classList.toggle('hidden', !hasHidden);
+        if (!hasHidden) {
+          hidden.classList.add('hidden');
+          toggle.classList.remove('close');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      const scheduleUpdate = () => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(updateNav);
+      };
+
+      toggle.addEventListener('click', () => {
+        const open = hidden.classList.toggle('hidden') === false;
+        toggle.classList.toggle('close', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target) && !hidden.classList.contains('hidden')) {
+          hidden.classList.add('hidden');
+          toggle.classList.remove('close');
+          toggle.setAttribute('aria-expanded', 'false');
         }
       });
-      return Math.max(0, nav.clientWidth - used);
-    };
 
-    const updateNav = () => {
-      if (!visible || !hidden || !toggle) return;
-      const available = getAvailableWidth();
-
-      while (visible.scrollWidth > available && visible.children.length > 0) {
-        breaks.push(visible.scrollWidth);
-        hidden.prepend(visible.lastElementChild);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(scheduleUpdate).observe(nav);
       }
-      while (breaks.length > 0 && available > breaks[breaks.length - 1] && hidden.children.length > 0) {
-        visible.append(hidden.firstElementChild);
-        breaks.pop();
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('load', updateNav);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateNav);
       }
-
-      const hasHidden = hidden.children.length > 0;
-      toggle.classList.toggle('hidden', !hasHidden);
-      if (!hasHidden) {
-        hidden.classList.add('hidden');
-        toggle.classList.remove('close');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    };
-
-    toggle?.addEventListener('click', () => {
-      const open = hidden.classList.toggle('hidden') === false;
-      toggle.classList.toggle('close', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!nav.contains(e.target) && !hidden.classList.contains('hidden')) {
-        hidden.classList.add('hidden');
-        toggle.classList.remove('close');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(updateNav).observe(nav);
-    } else {
-      window.addEventListener('resize', updateNav);
+      updateNav();
     }
-    window.addEventListener('load', updateNav);
-    updateNav();
   }
 
   // 3. Search Overlay + Toggle Open/Close + Cmd/Ctrl+K + Fallback Close Button
@@ -105,7 +192,6 @@
     }
   };
 
-  const openSearch = () => setSearchState(true);
   const closeSearch = () => setSearchState(false);
 
   if (searchPanel && !searchPanel.querySelector('.search__close')) {

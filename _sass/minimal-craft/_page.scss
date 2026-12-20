@@ -30,8 +30,8 @@
 
 .page__hero--overlay .page__title,
 .page__hero--overlay .page__lead,
-.page__hero--overlay .page__meta,
-.page__hero--overlay .page__meta a { color: #ffffff; }
+.page__hero--overlay p.page__meta,
+.page__hero--overlay p.page__meta a { color: #ffffff; }
 
 .page__hero--overlay .page__title {
   max-width: 34ch;
@@ -63,7 +63,7 @@
 
 .page__hero-caption a { color: #ffffff; }
 
-/* Article Header & Meta */
+/* Article Header & Inline Byline Meta */
 .page__header, .page__header-modern { margin-bottom: 2rem; }
 
 .page__eyebrow {
@@ -92,7 +92,8 @@
   box-shadow: var(--mc-shadow-md);
 }
 
-.page__meta {
+/* Scoped to p.page__meta so <footer class="page__meta"> stays block-stacked */
+p.page__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -113,7 +114,7 @@
 .page__body-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
   align-items: start;
 }
 
@@ -125,17 +126,14 @@
 
 .page__content {
   min-width: 0;
-  max-width: var(--mc-content-width);
+  max-width: 100%;
 }
-
-.page__body-grid.has-toc .page__content { max-width: 100%; }
 
 /* Right Sidebar TOC — Modern Grid & Legacy Minimal Mistakes single.html Support */
 .sidebar__right {
   margin-bottom: 1.75rem;
 }
 
-/* Hide desktop sidebar__right on mobile ONLY when a mobile collapsible-toc is rendered */
 .page__body-grid > .sidebar__right {
   display: none;
 }
@@ -157,46 +155,85 @@
   .page__content:has(> .sidebar__right) {
     position: relative;
     max-width: 100%;
-    padding-inline-end: calc(var(--mc-toc-width) + 2.5rem);
+    padding-inline-end: calc(var(--mc-toc-width) + 3rem);
   }
 
   .page__content > .sidebar__right {
     float: inline-end;
     width: var(--mc-toc-width);
-    margin-inline-end: calc(-1 * (var(--mc-toc-width) + 2.5rem));
+    margin-inline-end: calc(-1 * (var(--mc-toc-width) + 3rem));
     margin-top: 0;
     margin-bottom: 1.5rem;
   }
+
+  /* Keep article footer meta, share buttons & pagination aligned with the content column width
+     whenever a right TOC rail is active (both legacy and Minimal Craft single layouts) */
+  .page__inner-wrap:has(.sidebar__right) > footer.page__meta,
+  .page__inner-wrap:has(.sidebar__right) > .page__share,
+  .page__inner-wrap:has(.sidebar__right) > .pagination {
+    width: calc(100% - var(--mc-toc-width) - 3rem);
+  }
 }
 
-/* Modern Single Layout Centering */
+/* Modern Single Layout Centering (everything inside shares one centered axis) */
 .single-modern-wrap { display: block !important; }
-.page--modern > .page__inner-wrap { max-width: 1040px; margin-inline: auto; }
-.page--modern .page__header-modern { max-width: 780px; }
+.page--modern > .page__inner-wrap { max-width: 1120px; margin-inline: auto; }
+.page--modern .page__header-modern { max-width: 800px; }
 
-/* Footer Meta, Taxonomy & Share */
+/* Article Footer Meta, Taxonomy & Share (always stacked cleanly!) */
+footer.page__meta,
 .page__footer-meta {
   display: block;
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--mc-border);
+  font-size: var(--mc-text-sm);
+  color: var(--mc-text-muted);
+}
+
+.page__meta-title {
+  margin: 0 0 0.75rem;
+  font-size: var(--mc-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mc-text-muted);
 }
 
 .page__taxonomy {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
+  gap: 0.45rem 0.6rem;
+  margin: 0 0 0.75rem;
   font-size: var(--mc-text-sm);
 }
 
-.page__taxonomy-label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--mc-text-muted); }
-.page__taxonomy-chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.page__taxonomy-label,
+.page__taxonomy .strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: var(--mc-text-muted);
+}
+
+.page__taxonomy-chips,
+.page__taxonomy [itemprop="keywords"] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Hide legacy comma separators between pill chips */
+.page__taxonomy .sep {
+  display: none;
+}
 
 .page__taxonomy-item {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.7rem;
   font-size: var(--mc-text-xs);
   font-weight: 600;
   color: var(--mc-text);
@@ -204,6 +241,7 @@
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius-full);
   text-decoration: none;
+  transition: border-color var(--mc-transition), color var(--mc-transition), background var(--mc-transition);
 }
 
 .page__taxonomy-item:hover {
@@ -212,7 +250,15 @@
   background: var(--mc-accent-soft);
 }
 
-.page__date { font-size: var(--mc-text-sm); color: var(--mc-text-muted); margin: 0.5rem 0 0; }
+.page__date {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--mc-text-sm);
+  color: var(--mc-text-muted);
+  margin: 0.75rem 0 0;
+}
+
 .page__share { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--mc-border); }
 
 .page__share-title {
@@ -225,6 +271,7 @@
 
 .page__share-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
+/* Related posts always break out to full container width */
 .page__related {
   grid-column: 1 / -1;
   margin-top: 3rem;

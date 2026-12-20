@@ -3,8 +3,9 @@
 .mc-callout {
   --notice-tone: var(--mc-text-muted);
   margin: 1.75rem 0;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
   font-size: var(--mc-text-sm);
+  line-height: 1.6;
   color: var(--mc-text);
   background: color-mix(in oklch, var(--notice-tone) 10%, var(--mc-bg));
   border: 1px solid color-mix(in oklch, var(--notice-tone) 28%, var(--mc-border));
@@ -18,13 +19,66 @@
 .notice--warning, .markdown-alert-warning, .mc-callout--warning { --notice-tone: var(--mc-warning); }
 .notice--danger, .markdown-alert-caution, .mc-callout--danger, .mc-callout--caution { --notice-tone: var(--mc-danger); }
 
-.notice h4, .mc-callout__title { margin-top: 0; color: var(--mc-heading); }
-.notice p:last-child, .mc-callout__body p:last-child { margin-bottom: 0; }
+.notice > :first-child,
+.notice--primary > :first-child,
+.notice--info > :first-child,
+.notice--warning > :first-child,
+.notice--success > :first-child,
+.notice--danger > :first-child,
+.markdown-alert > :first-child,
+.mc-callout > :first-child,
+.mc-callout__body > :first-child {
+  margin-top: 0 !important;
+}
+
+.notice > :last-child,
+.notice--primary > :last-child,
+.notice--info > :last-child,
+.notice--warning > :last-child,
+.notice--success > :last-child,
+.notice--danger > :last-child,
+.markdown-alert > :last-child,
+.mc-callout > :last-child,
+.mc-callout__body > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.notice, .notice--primary, .notice--info, .notice--warning, .notice--success, .notice--danger,
+.markdown-alert, .mc-callout {
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+    color: var(--mc-heading);
+  }
+
+  h2 { font-size: var(--mc-text-xl); }
+  h3 { font-size: var(--mc-text-lg); }
+  h4 { font-size: var(--mc-text-base); }
+
+  p {
+    margin-bottom: 0.85rem;
+  }
+
+  p:last-child,
+  ul:last-child,
+  ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn {
+    margin-top: 0.25rem;
+  }
+}
 
 .mc-callout__header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
   color: var(--notice-tone);
+}
+
+.mc-callout__title {
+  color: var(--mc-heading);
 }
