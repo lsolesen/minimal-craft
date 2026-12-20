@@ -4,31 +4,36 @@
 {%- if author and author.name -%}
 <aside class="mc-author-card profile-card" itemscope itemtype="https://schema.org/Person">
   {%- if author.avatar -%}
-    {%- if author.avatar contains "://" -%}{%- assign author_src = author.avatar -%}{%- else -%}{%- assign author_src = author.avatar | relative_url -%}{%- endif -%}
-    <div class="mc-author-card__media">
-      {%- if author.home -%}
-        <a href="{{ author.home | relative_url }}"><img src="{{ author_src }}" alt="{{ author.name | escape }}" itemprop="image" loading="lazy" decoding="async"></a>
-      {%- else -%}
-        <img src="{{ author_src }}" alt="{{ author.name | escape }}" itemprop="image" loading="lazy" decoding="async">
-      {%- endif -%}
-    </div>
+  {%- if author.avatar contains "://" -%}{%- assign author_src = author.avatar -%}{%- else -%}{%- assign author_src =
+  author.avatar | relative_url -%}{%- endif -%}
+  <div class="mc-author-card__media">
+    {%- if author.home -%}
+    <a href="{{ author.home | relative_url }}"><img src="{{ author_src }}" alt="{{ author.name | escape }}"
+        itemprop="image" loading="lazy" decoding="async"></a>
+    {%- else -%}
+    <img src="{{ author_src }}" alt="{{ author.name | escape }}" itemprop="image" loading="lazy" decoding="async">
+    {%- endif -%}
+  </div>
   {%- endif -%}
   <div class="mc-author-card__body">
     <p class="mc-author-card__name" itemprop="name">
-      {%- if author.home -%}<a href="{{ author.home | relative_url }}" itemprop="url">{{ author.name }}</a>{%- else -%}{{ author.name }}{%- endif -%}
+      {%- if author.home -%}<a href="{{ author.home | relative_url }}" itemprop="url">{{ author.name }}</a>{%- else
+      -%}{{ author.name }}{%- endif -%}
     </p>
     {%- if author.title -%}
-      <p class="mc-author-card__role" itemprop="jobTitle">{{ author.title }}</p>
+    <p class="mc-author-card__role" itemprop="jobTitle">{{ author.title }}</p>
     {%- endif -%}
     {%- if author.bio -%}
-      <div class="mc-author-card__bio" itemprop="description">{{ author.bio | markdownify }}</div>
+    <div class="mc-author-card__bio" itemprop="description">{{ author.bio | markdownify }}</div>
     {%- endif -%}
     {%- assign editorial_url = include.editorial_url | default: site.editorial_policy_url -%}
     {%- if author.home or editorial_url -%}
-      <div class="mc-author-card__links">
-        {%- if author.home -%}<a href="{{ author.home | relative_url }}">{{ site.data.ui-text[locale].about_the_author | default: "Read more" }}</a>{%- endif -%}
-        {%- if editorial_url -%}<a href="{{ editorial_url | relative_url }}">{{ site.data.ui-text[locale].about_editorial_process | default: "Editorial process" }}</a>{%- endif -%}
-      </div>
+    <div class="mc-author-card__links">
+      {%- if author.home -%}<a href="{{ author.home | relative_url }}">{{ site.data.ui-text[locale].about_the_author |
+        default: "Read more" }}</a>{%- endif -%}
+      {%- if editorial_url -%}<a href="{{ editorial_url | relative_url }}">{{
+        site.data.ui-text[locale].about_editorial_process | default: "Editorial process" }}</a>{%- endif -%}
+    </div>
     {%- endif -%}
   </div>
 </aside>
