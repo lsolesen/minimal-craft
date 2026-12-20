@@ -1,3 +1,172 @@
-// Backward-compatibility shim so sites with an old assets/css/main.scss
-// importing "minimal-mistakes" continue to build seamlessly on Minimal Craft.
+// Backward-compatibility bridge for legacy Minimal Mistakes sites
+// Only loaded when a site imports "minimal-mistakes" instead of "minimal-craft".
+@use "sass:color";
+@use "sass:list";
+@use "sass:math";
+@use "sass:meta";
 @forward "minimal-craft";
+
+/* Classic Minimal Mistakes Breakpoints */
+$small: 600px !default;
+$medium: 768px !default;
+$medium-wide: 900px !default;
+$large: 1024px !default;
+$x-large: 1280px !default;
+$max-width: $x-large !default;
+
+/* Classic Minimal Mistakes Typography */
+$doc-font-size: 16px !default;
+$default-sans-serif: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
+$default-serif: Georgia, Times, serif !default;
+$default-monospace: Monaco, Consolas, "Lucida Console", monospace !default;
+$serif: $default-serif !default;
+$sans-serif: $default-sans-serif !default;
+$sans-serif-narrow: $sans-serif !default;
+$monospace: $default-monospace !default;
+$global-font-family: $sans-serif !default;
+$header-font-family: $sans-serif !default;
+$caption-font-family: $serif !default;
+
+$type-size-1: 2.441em !default;
+$type-size-2: 1.953em !default;
+$type-size-3: 1.563em !default;
+$type-size-4: 1.25em !default;
+$type-size-5: 1em !default;
+$type-size-6: 0.75em !default;
+$type-size-7: 0.6875em !default;
+$type-size-8: 0.625em !default;
+
+$h-size-1: 1.563em !default;
+$h-size-2: 1.25em !default;
+$h-size-3: 1.125em !default;
+$h-size-4: 1.0625em !default;
+$h-size-5: 1.03125em !default;
+$h-size-6: 1em !default;
+
+/* Classic Minimal Mistakes Colors */
+$gray: #7a8288 !default;
+$dark-gray: color.mix(#000, $gray, 50%) !default;
+$darker-gray: color.mix(#000, $gray, 60%) !default;
+$light-gray: color.mix(#fff, $gray, 50%) !default;
+$lighter-gray: color.mix(#fff, $gray, 90%) !default;
+
+$background-color: #ffffff !default;
+$code-background-color: #f1f5f9 !default;
+$code-background-color-dark: $light-gray !default;
+$text-color: #1e293b !default;
+$muted-text-color: #475569 !default;
+$border-color: #e2e8f0 !default;
+$form-background-color: #f8fafc !default;
+$footer-background-color: #f8fafc !default;
+
+$primary-color: #0f766e !default;
+$success-color: #15803d !default;
+$warning-color: #b45309 !default;
+$danger-color: #dc2626 !default;
+$info-color: #0284c7 !default;
+$focus-color: $primary-color !default;
+$active-color: color.mix(#fff, $primary-color, 80%) !default;
+
+$link-color: $primary-color !default;
+$link-color-hover: color.mix(#000, $link-color, 20%) !default;
+$link-color-visited: color.mix(#fff, $link-color, 15%) !default;
+$masthead-link-color: $primary-color !default;
+$masthead-link-color-hover: color.mix(#000, $primary-color, 25%) !default;
+
+$yiq-contrasted-dark-default: $dark-gray !default;
+$yiq-contrasted-light-default: #ffffff !default;
+$yiq-contrasted-threshold: 175 !default;
+
+/* Classic Misc Variables */
+$right-sidebar-width-narrow: 200px !default;
+$right-sidebar-width: 280px !default;
+$right-sidebar-width-wide: 360px !default;
+$border-radius: 6px !default;
+$box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !default;
+$nav-height: 2em !default;
+$nav-toggle-height: 2rem !default;
+$global-transition: all 0.2s ease-in-out !default;
+
+/* Classic Placeholders & Functions */
+%tab-focus {
+  outline: 2px solid var(--mc-accent, #{$focus-color});
+  outline-offset: 2px;
+}
+
+@function em($target, $context: $doc-font-size) {
+  @return math.div($target, $context) * 1em;
+}
+
+@function yiq-is-light($color, $threshold: $yiq-contrasted-threshold) {
+  $red: color.channel($color, "red", $space: rgb);
+  $green: color.channel($color, "green", $space: rgb);
+  $blue: color.channel($color, "blue", $space: rgb);
+  $yiq: math.div(($red * 299) + ($green * 587) + ($blue * 114), 1000);
+  @if $yiq >= $threshold {
+    @return true;
+  } @else {
+    @return false;
+  }
+}
+
+@function yiq-contrast-color(
+  $color,
+  $dark: $yiq-contrasted-dark-default,
+  $light: $yiq-contrasted-light-default,
+  $threshold: $yiq-contrasted-threshold
+) {
+  @if yiq-is-light($color, $threshold) {
+    @return $dark;
+  } @else {
+    @return $light;
+  }
+}
+
+/* Classic Mixins */
+@mixin clearfix {
+  clear: both;
+
+  &::after {
+    clear: both;
+    content: "";
+    display: table;
+  }
+}
+
+@mixin breakpoint($query) {
+  @if meta.type-of($query) == "number" {
+    @media (min-width: #{$query}) {
+      @content;
+    }
+  } @else if meta.type-of($query) == "list" and list.length($query) == 2 {
+    $first: list.nth($query, 1);
+    $second: list.nth($query, 2);
+    @if meta.type-of($first) == "number" and meta.type-of($second) == "number" {
+      @media (min-width: #{$first}) and (max-width: #{$second}) {
+        @content;
+      }
+    } @else {
+      @media (#{$first}: #{$second}) {
+        @content;
+      }
+    }
+  } @else if meta.type-of($query) == "string" {
+    @media #{$query} {
+      @content;
+    }
+  } @else {
+    @media (#{$query}) {
+      @content;
+    }
+  }
+}
+
+@mixin yiq-contrasted(
+  $bg,
+  $dark: $yiq-contrasted-dark-default,
+  $light: $yiq-contrasted-light-default,
+  $threshold: $yiq-contrasted-threshold
+) {
+  background-color: $bg;
+  color: yiq-contrast-color($bg, $dark, $light, $threshold);
+}
