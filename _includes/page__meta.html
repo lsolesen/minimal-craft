@@ -28,7 +28,9 @@
       {%- endif -%}
     {%- endunless -%}
 
+    {%- assign show_meta_date = false -%}
     {%- if document.show_date and document.date -%}
+      {%- assign show_meta_date = true -%}
       {%- if show_meta_author -%}<span class="page__meta-sep" aria-hidden="true"></span>{%- endif -%}
       {%- assign meta_date = document.last_modified_at | default: document.date -%}
       <span class="page__meta-date">
@@ -39,7 +41,7 @@
     {%- endif -%}
 
     {%- if document.read_time -%}
-      {%- if show_meta_author or (document.show_date and document.date) -%}<span class="page__meta-sep" aria-hidden="true"></span>{%- endif -%}
+      {%- if show_meta_author or show_meta_date -%}<span class="page__meta-sep" aria-hidden="true"></span>{%- endif -%}
       {%- assign words_per_minute = document.words_per_minute | default: site.words_per_minute | default: 200 -%}
       {%- assign words = document.content | strip_html | number_of_words -%}
       <span class="page__meta-readtime">

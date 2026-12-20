@@ -15,8 +15,10 @@
   </head>
 
   <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-    {% if site.reading_progress == true and (page.layout == 'single' or page.layout == 'single-modern') %}
-      <div class="mc-reading-progress" aria-hidden="true"></div>
+    {% if site.reading_progress == true %}
+      {% if page.layout == 'single' or page.layout == 'single-modern' %}
+        <div class="mc-reading-progress" aria-hidden="true"></div>
+      {% endif %}
     {% endif %}
 
     {% include skip-links.html locale=locale %}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 (2026-12-20)
+
+- **Liquid / `liquid-c` Strict Syntax Fix:** Removed unsupported boolean parentheses in `_layouts/default.html` (reading progress check) and `_includes/page__meta.html` (separator check), eliminating `Expected dotdot but found comparison` Liquid warnings.
+
 ## 1.0.4 (2026-12-20)
 
 - **Rock-Solid Zero-Shift YouTube Facade:** Removed thumbnail scale-zoom on hover, locked `.youtube-container`, `.youtube-player`, links, and thumbnails to exact `position: absolute; inset: 0; object-fit: cover` inside the 16:9 container so images never jump or shift on mouseover. Added lazy `preconnect` on first hover/focus, `stopImmediatePropagation()` guard against duplicate legacy handlers, optional `start` timestamp support, and clean iframe replacement of `.youtube-container`.
