@@ -64,6 +64,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  height: auto;
+  padding: 0;
   margin: 1.75rem 0;
   border-radius: var(--mc-radius);
   overflow: hidden;
@@ -77,25 +79,81 @@
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
 }
 
-.youtube-player, .youtube-player__link { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
-.youtube-thumb { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9); transition: transform 300ms ease, filter 300ms ease; }
-.youtube-player:hover .youtube-thumb { transform: scale(1.02); filter: brightness(0.75); }
+/* Rock-solid YouTube Facade — supports both Minimal Craft and legacy .youtube-container markup */
+.responsive-video-container .youtube-container,
+.responsive-video-container .youtube-player,
+.responsive-video-container .youtube-player > a,
+.responsive-video-container .youtube-player__link {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+}
 
-.play-button {
+.responsive-video-container .youtube-thumb,
+.responsive-video-container .youtube-player img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+  transition: filter var(--mc-transition);
+}
+
+/* Subtle dark scrim on hover — zero image movement/shift */
+.responsive-video-container .youtube-player::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.14);
+  transition: background var(--mc-transition);
+  pointer-events: none;
+}
+
+.responsive-video-container .youtube-player:hover::before,
+.responsive-video-container .youtube-player:focus-within::before {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.responsive-video-container .youtube-player:hover .youtube-thumb,
+.responsive-video-container .youtube-player:hover img {
+  transform: none;
+}
+
+.responsive-video-container .play-button {
   position: absolute;
   top: 50%;
   left: 50%;
+  z-index: 2;
   transform: translate(-50%, -50%);
   width: 68px;
   height: 48px;
-  background: rgba(15, 23, 42, 0.85);
+  margin: 0;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.86);
   border-radius: 14px;
-  transition: background var(--mc-transition), transform var(--mc-transition);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: background var(--mc-transition), box-shadow var(--mc-transition);
+  pointer-events: none;
 }
 
-.play-button::after {
+.responsive-video-container .play-button::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -106,7 +164,11 @@
   border-color: transparent transparent transparent #ffffff;
 }
 
-.youtube-player:hover .play-button { background: #dc2626; transform: translate(-50%, -50%) scale(1.06); }
+.responsive-video-container .youtube-player:hover .play-button,
+.responsive-video-container .youtube-player:focus-within .play-button {
+  background: #dc2626;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+}
 
 dialog.mc-lightbox {
   padding: 0;

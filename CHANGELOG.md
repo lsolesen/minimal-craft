@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 (2026-12-20)
+
+- **Rock-Solid Zero-Shift YouTube Facade:** Removed thumbnail scale-zoom on hover, locked `.youtube-container`, `.youtube-player`, links, and thumbnails to exact `position: absolute; inset: 0; object-fit: cover` inside the 16:9 container so images never jump or shift on mouseover. Added lazy `preconnect` on first hover/focus, `stopImmediatePropagation()` guard against duplicate legacy handlers, optional `start` timestamp support, and clean iframe replacement of `.youtube-container`.
+
 ## 1.0.3 (2026-12-20)
 
 - **Callout / Notice Padding & Headings:** Reset top/bottom margins on `:first-child`, `:last-child`, and all heading levels (`h1`–`h6`) inside `.notice*` and `.mc-callout` with balanced `1.25rem 1.5rem` padding.

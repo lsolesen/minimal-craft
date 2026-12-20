@@ -1,14 +1,15 @@
 {%- assign video_id = include.id -%}
 {%- assign video_provider = include.provider -%}
-{%- assign video_title = include.title | default: page.title | default: "Video" | escape -%}
+{%- assign video_title = include.title | default: page.title | default: "Video" | strip_html | escape -%}
+{%- assign video_start = include.start -%}
 
 <div class="responsive-video-container">
 {% if video_provider == "vimeo" %}
-  <iframe src="https://player.vimeo.com/video/{{ video_id }}?dnt=true" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+  <iframe src="https://player.vimeo.com/video/{{ video_id }}?dnt=true" title="{{ video_title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 {% elsif video_provider == "youtube" %}
-  <div class="youtube-player" data-id="{{ video_id }}" data-title="{{ video_title }}">
-    <a class="youtube-player__link" href="https://www.youtube.com/watch?v={{ video_id }}" rel="nofollow noopener noreferrer" aria-label="Play video: {{ video_title }}">
-      <img class="youtube-thumb" src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" loading="lazy" decoding="async" alt="{{ video_title }}">
+  <div class="youtube-player" data-id="{{ video_id }}" data-title="{{ video_title }}"{% if video_start %} data-start="{{ video_start }}"{% endif %}>
+    <a class="youtube-player__link" href="https://www.youtube.com/watch?v={{ video_id }}{% if video_start %}&amp;t={{ video_start }}s{% endif %}" rel="nofollow noopener noreferrer" aria-label="Afspil video: {{ video_title }}">
+      <img class="youtube-thumb" src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="{{ video_title }}">
       <span class="play-button" aria-hidden="true"></span>
     </a>
   </div>

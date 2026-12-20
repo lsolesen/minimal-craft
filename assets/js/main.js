@@ -1,5 +1,5 @@
 /*!
- * Minimal Craft 1.0.2 — Zero-jQuery Vanilla JS Core
+ * Minimal Craft 1.0.4 — Zero-jQuery Vanilla JS Core
  * Built on Minimal Mistakes (MIT License)
  */
 (() => {
@@ -243,19 +243,44 @@
     headingMap.forEach((_, heading) => io.observe(heading));
   }
 
-  // 5. YouTube Facade Click-to-Load (privacy-enhanced nocookie embed)
+  // 5. YouTube Facade Click-to-Load (zero upfront bloat, warm preconnect on hover/focus, nocookie embed)
+  let ytPreconnected = false;
+  const preconnectYouTube = () => {
+    if (ytPreconnected) return;
+    ytPreconnected = true;
+    ['https://www.youtube-nocookie.com', 'https://www.google.com'].forEach((origin) => {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = origin;
+      document.head.appendChild(link);
+    });
+  };
+
   document.querySelectorAll('.youtube-player').forEach((el) => {
+    el.addEventListener('pointerenter', preconnectYouTube, { once: true });
+    el.addEventListener('focusin', preconnectYouTube, { once: true });
+
     el.addEventListener('click', (e) => {
       e.preventDefault();
+      e.stopImmediatePropagation();
+      if (el.dataset.mcLoaded === 'true') return;
       const id = el.dataset.id;
       if (!id) return;
+      el.dataset.mcLoaded = 'true';
+
+      const params = new URLSearchParams({ autoplay: '1', rel: '0' });
+      if (el.dataset.start) params.set('start', el.dataset.start);
+
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-      iframe.title = el.dataset.title || 'YouTube video';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params.toString()}`;
+      iframe.title = el.dataset.title || el.querySelector('img')?.alt || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
-      el.replaceWith(iframe);
-    });
+
+      const wrapper = el.closest('.youtube-container') || el;
+      wrapper.replaceWith(iframe);
+    }, true);
   });
 
   // 6. Native <dialog> Lightbox (replaces Magnific Popup)
