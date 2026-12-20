@@ -1,5 +1,5 @@
 /*!
- * Minimal Craft 1.0.4 — Zero-jQuery Vanilla JS Core
+ * Minimal Craft 1.0.6 — Zero-jQuery Vanilla JS Core
  * Built on Minimal Mistakes (MIT License)
  */
 (() => {
@@ -223,24 +223,53 @@
     }
   });
 
-  // 4. TOC Scroll Spy (IntersectionObserver)
+  // 4. TOC Scroll Spy (accurate top-down scroll tracking, never misfires on page load)
   const tocLinks = [...document.querySelectorAll('.sidebar__right .toc__menu a[href^="#"]')];
-  if (tocLinks.length && 'IntersectionObserver' in window) {
-    const headingMap = new Map();
-    tocLinks.forEach((a) => {
-      const id = decodeURIComponent(a.hash.slice(1));
-      const target = document.getElementById(id);
-      if (target) headingMap.set(target, a);
-    });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          tocLinks.forEach((l) => l.classList.remove('active'));
-          headingMap.get(entry.target)?.classList.add('active');
+  if (tocLinks.length) {
+    const pairs = tocLinks
+      .map((a) => {
+        try {
+          const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+          return el ? { link: a, el } : null;
+        } catch {
+          return null;
         }
-      });
-    }, { rootMargin: '-80px 0px -70% 0px' });
-    headingMap.forEach((_, heading) => io.observe(heading));
+      })
+      .filter(Boolean);
+
+    if (pairs.length) {
+      let activeLink = null;
+      let spyTick = false;
+
+      const updateTocActive = () => {
+        spyTick = false;
+        const offset = 110;
+        let current = pairs[0].link;
+        for (let i = 0; i < pairs.length; i++) {
+          if (pairs[i].el.getBoundingClientRect().top <= offset) {
+            current = pairs[i].link;
+          } else {
+            break;
+          }
+        }
+        if (current !== activeLink) {
+          if (activeLink) activeLink.classList.remove('active');
+          current.classList.add('active');
+          activeLink = current;
+        }
+      };
+
+      const onScroll = () => {
+        if (!spyTick) {
+          spyTick = true;
+          requestAnimationFrame(updateTocActive);
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateTocActive();
+    }
   }
 
   // 5. YouTube Facade Click-to-Load (zero upfront bloat, warm preconnect on hover/focus, nocookie embed)

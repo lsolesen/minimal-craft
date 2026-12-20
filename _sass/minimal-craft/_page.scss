@@ -5,7 +5,7 @@
 .page__hero--overlay {
   position: relative;
   overflow: hidden;
-  padding: clamp(2.4rem, 5vw, 4.25rem) var(--mc-gutter);
+  padding: clamp(2.4rem, 5vw, 4.25rem) 0;
   color: #ffffff;
   background-color: #0f172a;
 }
@@ -26,6 +26,7 @@
   z-index: 2;
   width: min(100%, var(--mc-max-width));
   margin-inline: auto;
+  padding-inline: var(--mc-gutter);
 }
 
 .page__hero--overlay .page__title,
@@ -114,7 +115,7 @@ p.page__meta {
 .page__body-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.75rem, 3.5vw, 3rem);
+  gap: var(--mc-toc-gap);
   align-items: start;
 }
 
@@ -147,21 +148,30 @@ p.page__meta {
   .sidebar__right.sticky {
     position: sticky;
     top: calc(var(--mc-masthead-height) + 1.5rem);
-    max-height: calc(100dvh - var(--mc-masthead-height) - 3rem);
+    max-height: calc(100dvh - var(--mc-masthead-height) - 2.5rem);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-border-strong) transparent;
+  }
+
+  .sidebar__right.sticky::-webkit-scrollbar { width: 5px; }
+  .sidebar__right.sticky::-webkit-scrollbar-thumb {
+    background: var(--mc-border-strong);
+    border-radius: var(--mc-radius-full);
   }
 
   /* Legacy Minimal Mistakes DOM where <aside class="sidebar__right"> lives INSIDE <section class="page__content"> */
   .page__content:has(> .sidebar__right) {
     position: relative;
     max-width: 100%;
-    padding-inline-end: calc(var(--mc-toc-width) + 3rem);
+    padding-inline-end: calc(var(--mc-toc-width) + var(--mc-toc-gap));
   }
 
   .page__content > .sidebar__right {
     float: inline-end;
     width: var(--mc-toc-width);
-    margin-inline-end: calc(-1 * (var(--mc-toc-width) + 3rem));
+    margin-inline-end: calc(-1 * (var(--mc-toc-width) + var(--mc-toc-gap)));
     margin-top: 0;
     margin-bottom: 1.5rem;
   }
@@ -171,7 +181,7 @@ p.page__meta {
   .page__inner-wrap:has(.sidebar__right) > footer.page__meta,
   .page__inner-wrap:has(.sidebar__right) > .page__share,
   .page__inner-wrap:has(.sidebar__right) > .pagination {
-    width: calc(100% - var(--mc-toc-width) - 3rem);
+    width: calc(100% - var(--mc-toc-width) - var(--mc-toc-gap));
   }
 }
 
@@ -271,12 +281,25 @@ footer.page__meta,
 
 .page__share-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-/* Related posts always break out to full container width */
+/* Related posts live cleanly below #main (and still break out full-width if inside a legacy #main) */
+.page__related-wrap {
+  width: min(100%, var(--mc-max-width));
+  margin-inline: auto;
+  padding: 0 var(--mc-gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
 .page__related {
   grid-column: 1 / -1;
-  margin-top: 3rem;
+  position: relative;
+  z-index: 2;
+  background: var(--mc-bg);
+  margin-top: 1.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--mc-border);
+}
+
+#main > .page__related {
+  margin-top: 3rem;
 }
 
 .page__related-title { margin: 0 0 1.25rem; font-size: var(--mc-text-xl); }

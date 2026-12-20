@@ -57,8 +57,9 @@
   /* Layout & Spacing */
   --mc-max-width: 1280px;
   --mc-content-width: 68ch;
-  --mc-sidebar-width: 260px;
-  --mc-toc-width: 250px;
+  --mc-sidebar-width: 235px;
+  --mc-toc-width: 245px;
+  --mc-toc-gap: clamp(1.75rem, 3vw, 2.5rem);
   --mc-gutter: clamp(1rem, 2.5vw, 2rem);
   --mc-masthead-height: 64px;
 

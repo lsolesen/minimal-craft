@@ -1,9 +1,31 @@
-.sidebar { font-size: var(--mc-text-sm); }
+.sidebar {
+  font-size: var(--mc-text-sm);
+  min-width: 0;
+}
 
 @media (min-width: 1024px) {
   .sidebar.sticky {
     position: sticky;
     top: calc(var(--mc-masthead-height) + 1.5rem);
+    max-height: calc(100dvh - var(--mc-masthead-height) - 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: 0.4rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-border-strong) transparent;
+  }
+
+  .sidebar.sticky::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .sidebar.sticky::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar.sticky::-webkit-scrollbar-thumb {
+    background: var(--mc-border-strong);
+    border-radius: var(--mc-radius-full);
   }
 }
 

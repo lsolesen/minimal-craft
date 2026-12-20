@@ -100,7 +100,10 @@ layout: default
     {% endif %}
   </article>
 
-  {% if page.id and page.related %}
-    {% include page__related.html locale=locale %}
-  {% endif %}
 </div>
+
+{% if page.id and page.related %}
+<div class="page__related-wrap">
+  {% include page__related.html locale=locale %}
+</div>
+{% endif %}

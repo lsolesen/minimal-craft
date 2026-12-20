@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.7 (2026-12-20)
+
+- **Exact Hero Left-Rail Alignment:** Moved `padding-inline: var(--mc-gutter)` from `.page__hero--overlay` onto `.page__hero--overlay .wrapper` so hero headlines align to the exact same left pixel as the masthead logo, breadcrumbs, sidebar, and footer across all viewport widths.
+- **Seamless `.profile-card` Compatibility:** Extended `.mc-author-card` styling in `_components.scss` to cover legacy `.profile-card` / `.profile-image` / `.profile-text` markup as well, preventing oversized avatars when migrating from custom author includes.
+
+## 1.0.6 (2026-12-20)
+
+- **Zero Overlap on Sticky Sidebars:** Moved `.page__related` outside `#main` (into `.page__related-wrap`) in `single.html` and `single-modern.html`, and capped `.sidebar.sticky` and `.sidebar__right.sticky` to `max-height: calc(100dvh - var(--mc-masthead-height) - 2.5rem)` with internal scrolling (`overflow-y: auto; overscroll-behavior: contain`) so neither sidebar can ever bleed over related posts or the footer.
+- **Compact & Scannable Left Sidebar Menu (`.nav__list`):** Reset excess `<li>` vertical margins, added clean section dividers, subtle active accent bar, and automatic mobile accordion toggle (`< 1024px`).
+- **Refined TOC Styling & Scroll Spy:** Added clear visual hierarchy between H2 (semibold) and H3/H4 (indented muted) items with flush active highlight bar, sticky TOC header, exact `--mc-toc-gap` footer alignment, and top-down scroll tracking so the active item never misfires on page load.
+
 ## 1.0.5 (2026-12-20)
 
 - **Liquid / `liquid-c` Strict Syntax Fix:** Removed unsupported boolean parentheses in `_layouts/default.html` (reading progress check) and `_includes/page__meta.html` (separator check), eliminating `Expected dotdot but found comparison` Liquid warnings.
