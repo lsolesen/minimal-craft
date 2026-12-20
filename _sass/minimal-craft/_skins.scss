@@ -1,0 +1,75 @@
+:root[data-skin="nordic"],
+:root[data-skin="air"] {
+  --mc-accent: #0369a1;
+  --mc-surface: #f8fafc;
+}
+:root[data-skin="nordic"][data-theme="dark"],
+:root[data-skin="air"][data-theme="dark"] {
+  --mc-accent: #38bdf8;
+  --mc-accent-contrast: #082f49;
+}
+
+:root[data-skin="editorial"],
+:root[data-skin="contrast"] {
+  --mc-bg: #fffdfa;
+  --mc-surface: #f6f3ec;
+  --mc-accent: #b91c1c;
+  --mc-font-heading: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+:root[data-skin="editorial"][data-theme="dark"],
+:root[data-skin="contrast"][data-theme="dark"] {
+  --mc-bg: #121110;
+  --mc-surface: #1b1917;
+  --mc-accent: #f87171;
+  --mc-accent-contrast: #1c1917;
+}
+
+:root[data-skin="forest"],
+:root[data-skin="mint"] {
+  --mc-accent: #15803d;
+}
+:root[data-skin="forest"][data-theme="dark"],
+:root[data-skin="mint"][data-theme="dark"] {
+  --mc-accent: #4ade80;
+  --mc-accent-contrast: #052e16;
+}
+
+:root[data-skin="ocean"],
+:root[data-skin="aqua"] {
+  --mc-accent: #0284c7;
+}
+:root[data-skin="ocean"][data-theme="dark"],
+:root[data-skin="aqua"][data-theme="dark"] {
+  --mc-accent: #38bdf8;
+}
+
+:root[data-skin="sunrise"] {
+  --mc-accent: #ea580c;
+}
+:root[data-skin="sunrise"][data-theme="dark"] {
+  --mc-accent: #fb923c;
+  --mc-accent-contrast: #431407;
+}
+
+:root[data-skin="plum"] {
+  --mc-accent: #7e22ce;
+}
+:root[data-skin="plum"][data-theme="dark"] {
+  --mc-accent: #c084fc;
+  --mc-accent-contrast: #2e1065;
+}
+
+:root[data-skin="dark"]:not([data-theme="light"]),
+:root[data-skin="catppuccin_mocha"]:not([data-theme="light"]) {
+  --mc-bg: #0b1120;
+  --mc-surface: #111827;
+  --mc-surface-elevated: #172033;
+  --mc-surface-muted: #1e293b;
+  --mc-text: #e2e8f0;
+  --mc-text-muted: #94a3b8;
+  --mc-heading: #f8fafc;
+  --mc-border: #1e293b;
+  --mc-border-strong: #334155;
+  --mc-accent: #38bdf8;
+  --mc-accent-contrast: #082f49;
+}

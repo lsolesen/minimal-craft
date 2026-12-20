@@ -1,0 +1,22 @@
+{%- assign video_id = include.id -%}
+{%- assign video_provider = include.provider -%}
+{%- assign video_title = include.title | default: page.title | default: "Video" | escape -%}
+
+<div class="responsive-video-container">
+{% if video_provider == "vimeo" %}
+  <iframe src="https://player.vimeo.com/video/{{ video_id }}?dnt=true" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+{% elsif video_provider == "youtube" %}
+  <div class="youtube-player" data-id="{{ video_id }}" data-title="{{ video_title }}">
+    <a class="youtube-player__link" href="https://www.youtube.com/watch?v={{ video_id }}" rel="nofollow noopener noreferrer" aria-label="Play video: {{ video_title }}">
+      <img class="youtube-thumb" src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" loading="lazy" decoding="async" alt="{{ video_title }}">
+      <span class="play-button" aria-hidden="true"></span>
+    </a>
+  </div>
+{% elsif video_provider == "google-drive" %}
+  <iframe src="https://drive.google.com/file/d/{{ video_id }}/preview" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+{% elsif video_provider == "wistia-net" %}
+  <iframe src="https://fast.wistia.net/embed/iframe/{{ video_id }}?videoFoam=true" name="wistia_embed" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+{% elsif video_provider == "facebook" %}
+  <iframe src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/{{ video_id }}&show_text=0" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+{% endif %}
+</div>

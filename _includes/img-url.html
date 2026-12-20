@@ -1,0 +1,15 @@
+{%- assign _src = include.src -%}
+{%- assign _w = include.width | default: "800" -%}
+{%- assign _params = include.params | default: "f_auto,q_auto:eco" -%}
+{%- if _src contains "://" -%}
+  {%- assign _abs = _src -%}
+  {%- assign _rel = _src -%}
+{%- else -%}
+  {%- assign _abs = _src | absolute_url -%}
+  {%- assign _rel = _src | relative_url -%}
+{%- endif -%}
+{%- if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" -%}
+{{- site.image_cdn -}}{{- _params -}},w_{{- _w -}}/{{- _abs -}}
+{%- else -%}
+{{- _rel -}}
+{%- endif -%}

@@ -1,0 +1,104 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- unless site.title_separator == false -%}
+  {%- assign title_separator = site.title_separator | default: '–' -%}
+  {%- assign append_title = " " | append: title_separator | append: " " | append: site.title -%}
+{%- endunless -%}
+
+{%- if page.title -%}
+  {%- assign page_title = page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once -%}
+{%- else -%}
+  {%- assign page_title = site.title | escape_once -%}
+{%- endif -%}
+
+{%- assign seo_title = page.seo_title | replace: '|', '&#124;' | default: page_title -%}
+{%- if seo_title and page.url != "/" -%}
+  {%- assign seo_title = seo_title | append: append_title | markdownify | strip_html | strip_newlines | escape_once -%}
+{%- else -%}
+  {%- assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once -%}
+{%- endif -%}
+
+{%- if page.canonical_url -%}
+  {%- assign canonical_url = page.canonical_url -%}
+{%- else -%}
+  {%- assign canonical_url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- endif -%}
+
+{%- assign seo_description = page.description | default: page.excerpt | default: site.description -%}
+{%- if seo_description -%}
+  {%- assign seo_description = seo_description | markdownify | strip_html | newline_to_br | strip_newlines | replace: '<br />', ' ' | escape_once | strip -%}
+{%- endif -%}
+
+{%- assign author_key = page.author | default: page.authors[0] -%}
+{%- assign author = site.data.authors[author_key] | default: site.author -%}
+{%- if author.twitter -%}
+  {%- assign author_twitter = author.twitter | replace: "@", "" -%}
+{%- endif -%}
+
+{%- assign raw_large_img = page.header.og_image | default: page.header.overlay_image | default: page.header.image | default: page.header.teaser | default: site.og_image -%}
+{%- if raw_large_img -%}
+  {%- if raw_large_img contains "://" -%}
+    {%- assign page_large_image = raw_large_img | escape -%}
+  {%- else -%}
+    {%- assign page_large_image = raw_large_img | absolute_url | escape -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if site.og_image -%}
+  {%- if site.og_image contains "://" -%}
+    {%- assign site_og_image = site.og_image | escape -%}
+  {%- else -%}
+    {%- assign site_og_image = site.og_image | absolute_url | escape -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if page.date -%}
+  {%- assign og_type = "article" -%}
+{%- else -%}
+  {%- assign og_type = "website" -%}
+{%- endif -%}
+
+<title>{{ seo_title }}{% if paginator and paginator.page > 1 %} {{ title_separator }} {{ site.data.ui-text[locale].page | default: "Page" }} {{ paginator.page }}{% endif %}</title>
+{% if seo_description %}<meta name="description" content="{{ seo_description }}">{% endif %}
+{% if author.name %}<meta name="author" content="{{ author.name | escape }}">{% endif %}
+
+{%- if page.robots -%}
+  <meta name="robots" content="{{ page.robots }}">
+{%- elsif page.sitemap == false -%}
+  <meta name="robots" content="noindex, follow">
+{%- endif -%}
+
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:locale" content="{{ locale | replace: '-', '_' | default: 'en_US' }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% if seo_description %}<meta property="og:description" content="{{ seo_description }}">{% endif %}
+{% if page_large_image %}
+  <meta property="og:image" content="{{ page_large_image }}">
+  <meta property="og:image:alt" content="{{ seo_title }}">
+{% endif %}
+
+{%- assign thumb_src = page.header.teaser | default: page.header.overlay_image | default: page.header.image -%}
+{%- if thumb_src -%}
+  {%- capture thumb_url -%}{% include img-url.html src=thumb_src width="500" params="c_fill,ar_1:1,q_auto,f_auto" %}{%- endcapture -%}
+  <meta name="thumbnail" content="{{ thumb_url | strip }}">
+{%- endif -%}
+
+<meta name="twitter:card" content="{% if page_large_image %}summary_large_image{% else %}summary{% endif %}">
+{% if site.twitter.username %}<meta name="twitter:site" content="@{{ site.twitter.username | replace: '@', '' }}">{% endif %}
+{% if author_twitter %}<meta name="twitter:creator" content="@{{ author_twitter }}">{% endif %}
+<meta name="twitter:title" content="{{ seo_title }}">
+{% if seo_description %}<meta name="twitter:description" content="{{ seo_description }}">{% endif %}
+{% if page_large_image %}<meta name="twitter:image" content="{{ page_large_image }}">{% endif %}
+
+{% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+{% if og_type == "article" and page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+
+<link rel="canonical" href="{{ canonical_url }}">
+{% if paginator.previous_page %}<link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}
+{% if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
+
+{% include schema.html locale=locale %}
+
+{% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}

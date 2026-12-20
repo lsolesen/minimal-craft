@@ -1,0 +1,11 @@
+@media print {
+  .masthead, .breadcrumbs, .sidebar, .sidebar__right, .collapsible-toc,
+  .page__share, .page__related, .pagination, .search-content,
+  .mc-reading-progress, .page__footer-follow {
+    display: none !important;
+  }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  #main { display: block; padding: 0; }
+  .page__content { max-width: 100%; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+}

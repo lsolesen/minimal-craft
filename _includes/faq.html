@@ -1,0 +1,36 @@
+{%- assign faq_items = include.faq | default: page.faq -%}
+{%- if faq_items and faq_items.size > 0 -%}
+<div class="mc-faq-list">
+  {%- for item in faq_items -%}
+    <details class="mc-faq faq">
+      <summary class="mc-faq__question">
+        <span>{{ item.question }}</span>
+        {% include icon.html name="chevron-down" class="mc-faq__chevron" %}
+      </summary>
+      <div class="mc-faq__answer">
+        {{ item.answer | markdownify }}
+      </div>
+    </details>
+  {%- endfor -%}
+</div>
+{%- unless include.schema == false or page.faq -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in faq_items -%}
+    {
+      "@type": "Question",
+      "name": {{ item.question | strip_html | strip | jsonify }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.answer | markdownify | strip_html | strip_newlines | strip | jsonify }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endunless -%}
+{%- endif -%}

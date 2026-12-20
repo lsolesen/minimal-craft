@@ -1,0 +1,3 @@
+// Backward-compatibility shim so sites with an old assets/css/main.scss
+// importing "minimal-mistakes" continue to build seamlessly on Minimal Craft.
+@forward "minimal-craft";

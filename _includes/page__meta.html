@@ -1,0 +1,57 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- assign document = post | default: page -%}
+{%- if document.read_time or document.show_date -%}
+  <p class="page__meta">
+    {%- assign show_meta_author = false -%}
+    {%- unless include.type == "grid" -%}
+      {%- assign author_key = document.author | default: document.authors[0] -%}
+      {%- assign meta_author = site.data.authors[author_key] | default: site.author -%}
+      {%- if meta_author and meta_author.name -%}
+        {%- assign show_meta_author = true -%}
+        <span class="page__meta-author-wrap">
+          {%- if meta_author.avatar -%}
+            {%- if meta_author.home -%}
+              <a href="{{ meta_author.home | relative_url }}" class="page__meta-avatar-link"><img src="{{ meta_author.avatar | relative_url }}" alt="{{ meta_author.name | escape }}" class="u-photo page__meta-avatar" width="24" height="24" loading="lazy"></a>
+            {%- else -%}
+              <img src="{{ meta_author.avatar | relative_url }}" alt="{{ meta_author.name | escape }}" class="u-photo page__meta-avatar" width="24" height="24" loading="lazy">
+            {%- endif -%}
+          {%- endif -%}
+          <span class="page__meta-by">{{ site.data.ui-text[locale].published_by | default: "By" }}</span>
+          <span class="page__meta-author p-name" itemprop="name">
+            {%- if meta_author.home -%}
+              <a class="u-url" rel="me" href="{{ meta_author.home | relative_url }}" itemprop="url">{{ meta_author.name }}</a>
+            {%- else -%}
+              {{ meta_author.name }}
+            {%- endif -%}
+          </span>
+        </span>
+      {%- endif -%}
+    {%- endunless -%}
+
+    {%- if document.show_date and document.date -%}
+      {%- if show_meta_author -%}<span class="page__meta-sep" aria-hidden="true"></span>{%- endif -%}
+      {%- assign meta_date = document.last_modified_at | default: document.date -%}
+      <span class="page__meta-date">
+        {% include icon.html name="calendar" %}
+        {%- assign date_format = document.date_format | default: site.date_format | default: "%-d. %B %Y" -%}
+        <time datetime="{{ meta_date | date_to_xmlschema }}">{{ meta_date | date: date_format }}</time>
+      </span>
+    {%- endif -%}
+
+    {%- if document.read_time -%}
+      {%- if show_meta_author or (document.show_date and document.date) -%}<span class="page__meta-sep" aria-hidden="true"></span>{%- endif -%}
+      {%- assign words_per_minute = document.words_per_minute | default: site.words_per_minute | default: 200 -%}
+      {%- assign words = document.content | strip_html | number_of_words -%}
+      <span class="page__meta-readtime">
+        {% include icon.html name="clock" %}
+        {%- if words < words_per_minute -%}
+          {{ site.data.ui-text[locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[locale].minute_read | default: "minute read" }}
+        {%- elsif words == words_per_minute -%}
+          1 {{ site.data.ui-text[locale].minute_read | default: "minute read" }}
+        {%- else -%}
+          {{ words | divided_by: words_per_minute }} {{ site.data.ui-text[locale].minute_read | default: "minute read" }}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </p>
+{%- endif -%}

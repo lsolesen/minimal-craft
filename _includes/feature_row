@@ -1,0 +1,46 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- if include.id -%}
+  {%- assign feature_row = page[include.id] -%}
+{%- elsif include.rows -%}
+  {%- assign feature_row = include.rows -%}
+{%- else -%}
+  {%- assign feature_row = page.feature_row -%}
+{%- endif -%}
+
+<div class="feature__wrapper">
+  {% for f in feature_row %}
+    <div class="feature__item{% if include.type %}--{{ include.type }}{% endif %}">
+      <div class="archive__item">
+        {% if f.image_path %}
+          {% capture f_500 %}{% include img-url.html src=f.image_path width="500" %}{% endcapture %}
+          {% capture f_1000 %}{% include img-url.html src=f.image_path width="1000" %}{% endcapture %}
+          <div class="archive__item-teaser">
+            <img src="{{ f_500 | strip }}"
+                 {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+                   srcset="{{ f_500 | strip }} 500w, {{ f_1000 | strip }} 1000w"
+                   sizes="(max-width: 768px) 100vw, 500px"
+                 {% endif %}
+                 alt="{% if f.alt %}{{ f.alt | escape }}{% endif %}"
+                 loading="lazy"
+                 decoding="async">
+            {% if f.image_caption %}
+              <span class="archive__item-caption">{{ f.image_caption | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="archive__item-body">
+          {% if f.title %}
+            <h2 class="archive__item-title">{{ f.title }}</h2>
+          {% endif %}
+          {% if f.excerpt %}
+            <div class="archive__item-excerpt">{{ f.excerpt | markdownify }}</div>
+          {% endif %}
+          {% if f.url %}
+            <p><a href="{{ f.url | relative_url }}" class="btn {{ f.btn_class | default: 'btn--primary' }}"{% if f.rel %} rel="{{ f.rel }}"{% endif %}>{{ f.btn_label | default: site.data.ui-text[locale].more_label | default: "Learn More" }}</a></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,68 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- assign _post = include.post | default: post -%}
+{%- assign teaser_path = _post.header.teaser | default: site.teaser -%}
+{%- assign show_excerpt = include.show_excerpt | default: true -%}
+
+{%- if _post.id -%}
+  {%- assign title = _post.title | markdownify | remove: "<p>" | remove: "</p>" -%}
+{%- else -%}
+  {%- assign title = _post.title -%}
+{%- endif -%}
+
+<div class="{{ include.type | default: 'list' }}__item">
+  <article class="archive__item h-entry" itemscope itemtype="https://schema.org/CreativeWork"{% if _post.locale %} lang="{{ _post.locale }}"{% endif %}>
+    {% if include.type == "grid" and teaser_path %}
+      {% capture teaser_500 %}{% include img-url.html src=teaser_path width="500" %}{% endcapture %}
+      {% capture teaser_900 %}{% include img-url.html src=teaser_path width="900" %}{% endcapture %}
+      <div class="archive__item-teaser">
+        <a href="{{ _post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ teaser_500 | strip }}"
+               {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+               srcset="{{ teaser_500 | strip }} 500w, {{ teaser_900 | strip }} 900w"
+               sizes="(max-width: 768px) 100vw, 400px"
+               {% endif %}
+               alt="{{ title | strip_html | escape }}"
+               loading="lazy"
+               decoding="async">
+        </a>
+        {%- assign badge = _post.badge -%}
+        {%- if badge == nil and site.card_badges and _post.tags -%}
+          {%- for t in _post.tags -%}
+            {%- if site.card_badges[t] -%}
+              {%- assign badge = site.card_badges[t] -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if badge -%}
+          <div class="archive__item-badge" title="{{ badge.label | default: badge | escape }}"{% if badge.color %} style="--badge-color: {{ badge.color }};"{% endif %}>
+            {%- if badge.icon -%}<i class="{{ badge.icon }}" aria-hidden="true"></i>{%- else -%}<span>{{ badge.label | default: badge }}</span>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {% endif %}
+
+    <div class="archive__item-content">
+      {% assign category = _post.category | default: _post.categories | first %}
+      {% if category %}
+        <p class="archive__item-category p-category" itemprop="category">{{ category }}</p>
+      {% endif %}
+
+      <h2 class="archive__item-title no_toc" itemprop="headline">
+        {% if _post.link %}
+          <a class="u-url p-name" href="{{ _post.link }}">{{ title }}</a>
+          <a href="{{ _post.url | relative_url }}" rel="permalink" aria-label="Permalink">{% include icon.html name="link" %}</a>
+        {% else %}
+          <a class="u-url p-name" href="{{ _post.url | relative_url }}" rel="permalink">{{ title }}</a>
+        {% endif %}
+      </h2>
+
+      {% assign post = _post %}
+      {% include page__meta.html locale=locale type=include.type %}
+
+      {% if show_excerpt == true and _post.excerpt %}
+        <p class="archive__item-excerpt p-summary" itemprop="description">{{ _post.excerpt | markdownify | strip_html | truncate: 160 }}</p>
+      {% endif %}
+    </div>
+  </article>
+</div>

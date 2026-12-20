@@ -1,0 +1,51 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  font-family: var(--mc-font-sans);
+  font-size: var(--mc-text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--mc-radius-sm);
+  cursor: pointer;
+  background: var(--mc-surface-muted);
+  color: var(--mc-heading);
+  transition: background var(--mc-transition), border-color var(--mc-transition), color var(--mc-transition), transform var(--mc-transition);
+}
+
+.btn:hover { background: var(--mc-border); color: var(--mc-heading); }
+
+.btn--primary { background: var(--mc-accent); color: var(--mc-accent-contrast); }
+.btn--primary:hover { background: var(--mc-accent-hover); color: var(--mc-accent-contrast); }
+
+.btn--inverse { background: var(--mc-bg); color: var(--mc-heading); border-color: var(--mc-border-strong); }
+.btn--inverse:hover { background: var(--mc-surface); border-color: var(--mc-accent); color: var(--mc-accent); }
+
+.btn--light-outline { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.85); }
+.btn--light-outline:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+.btn--info { background: var(--mc-info); color: #fff; }
+.btn--success { background: var(--mc-success); color: #fff; }
+.btn--warning { background: var(--mc-warning); color: #fff; }
+.btn--danger { background: var(--mc-danger); color: #fff; }
+
+.btn--bluesky { background: var(--mc-brand-bluesky); color: #fff; }
+.btn--linkedin { background: var(--mc-brand-linkedin); color: #fff; }
+.btn--facebook { background: var(--mc-brand-facebook); color: #fff; }
+.btn--x, .btn--twitter { background: var(--mc-brand-x); color: var(--mc-bg); }
+
+.btn--info:hover, .btn--success:hover, .btn--warning:hover, .btn--danger:hover,
+.btn--bluesky:hover, .btn--linkedin:hover, .btn--facebook:hover { filter: brightness(0.92); color: #fff; }
+
+.btn--x:hover, .btn--twitter:hover { opacity: 0.88; color: var(--mc-bg); }
+
+.btn--block { display: flex; width: 100%; }
+.btn--small { padding: 0.35rem 0.75rem; font-size: var(--mc-text-xs); }
+.btn--large { padding: 0.75rem 1.4rem; font-size: var(--mc-text-base); }
+.btn--x-large { padding: 0.9rem 1.75rem; font-size: var(--mc-text-lg); }
+.btn--disabled { opacity: 0.5; pointer-events: none; }

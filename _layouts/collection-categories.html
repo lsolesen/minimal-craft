@@ -1,0 +1,39 @@
+---
+layout: archive
+---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale -%}
+{%- assign docs = site[page.collection] | where_exp: "item", "item.hidden != true" -%}
+{%- assign categories = docs | map: 'categories' | uniq | sort -%}
+
+{{ content }}
+
+<ul class="taxonomy__index">
+  {% for cat in categories %}
+    {% assign count = 0 %}
+    {% for post in docs %}
+      {% if post.categories contains cat %}{% assign count = count | plus: 1 %}{% endif %}
+    {% endfor %}
+    {% if count > 0 %}
+    <li>
+      <a href="#{{ cat | slugify }}">
+        <strong>{{ cat }}</strong> <span class="taxonomy__count">{{ count }}</span>
+      </a>
+    </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+{% for cat in categories %}
+  <section id="{{ cat | slugify }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ cat }}</h2>
+    <div class="entries-{{ entries_layout }}">
+      {% for post in docs %}
+        {% if post.categories contains cat %}
+          {% include archive-single.html locale=locale post=post type=entries_layout %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
+  </section>
+{% endfor %}

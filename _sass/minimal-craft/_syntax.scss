@@ -1,0 +1,42 @@
+div.highlighter-rouge,
+figure.highlight {
+  position: relative;
+  margin: 1.5rem 0;
+  background: var(--mc-code-block-bg);
+  color: var(--mc-code-block-text);
+  border-radius: var(--mc-radius);
+  overflow: hidden;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  box-shadow: var(--mc-shadow-sm);
+}
+
+div.highlighter-rouge > pre,
+pre.highlight { margin: 0; padding: 1.1rem 1.25rem; overflow-x: auto; }
+
+.mc-copy-code {
+  position: absolute;
+  top: 0.55rem;
+  inset-inline-end: 0.55rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--mc-radius-sm);
+  cursor: pointer;
+}
+
+.mc-copy-code:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+
+.highlight {
+  .c, .cm, .cp, .c1, .cs { color: var(--mc-code-comment); font-style: italic; }
+  .k, .kc, .kd, .kp, .kr, .kt { color: var(--mc-code-keyword); }
+  .s, .s1, .s2, .sb, .sc, .sd, .sh, .si, .sr, .ss { color: var(--mc-code-string); }
+  .m, .mf, .mh, .mi, .mo, .il { color: var(--mc-code-number); }
+  .na, .nb, .nc, .no, .nd { color: var(--mc-code-attr); }
+  .nf, .nt { color: var(--mc-code-func); }
+  .err, .gd { color: var(--mc-code-error); }
+  .gi { color: var(--mc-code-string); }
+}

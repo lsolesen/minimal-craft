@@ -1,0 +1,15 @@
+{%- assign c_type = include.type | default: "info" -%}
+<aside class="mc-callout mc-callout--{{ c_type }}">
+  <div class="mc-callout__header">
+    {%- case c_type -%}
+      {%- when 'tip' or 'success' -%}{% include icon.html name="tip" %}
+      {%- when 'warning' -%}{% include icon.html name="warning" %}
+      {%- when 'danger' or 'caution' -%}{% include icon.html name="danger" %}
+      {%- else -%}{% include icon.html name="info" %}
+    {%- endcase -%}
+    {% if include.title %}<strong class="mc-callout__title">{{ include.title }}</strong>{% endif %}
+  </div>
+  {% if include.content %}
+    <div class="mc-callout__body">{{ include.content | markdownify }}</div>
+  {% endif %}
+</aside>

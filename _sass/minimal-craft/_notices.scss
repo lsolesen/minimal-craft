@@ -1,0 +1,30 @@
+.notice, .notice--primary, .notice--info, .notice--warning, .notice--success, .notice--danger,
+.markdown-alert, .markdown-alert-important, .markdown-alert-note, .markdown-alert-warning, .markdown-alert-tip, .markdown-alert-caution,
+.mc-callout {
+  --notice-tone: var(--mc-text-muted);
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  font-size: var(--mc-text-sm);
+  color: var(--mc-text);
+  background: color-mix(in oklch, var(--notice-tone) 10%, var(--mc-bg));
+  border: 1px solid color-mix(in oklch, var(--notice-tone) 28%, var(--mc-border));
+  border-inline-start: 4px solid var(--notice-tone);
+  border-radius: var(--mc-radius);
+}
+
+.notice--primary, .markdown-alert-important { --notice-tone: var(--mc-accent); }
+.notice--info, .markdown-alert-note, .mc-callout--info, .mc-callout--note { --notice-tone: var(--mc-info); }
+.notice--success, .markdown-alert-tip, .mc-callout--tip, .mc-callout--success { --notice-tone: var(--mc-success); }
+.notice--warning, .markdown-alert-warning, .mc-callout--warning { --notice-tone: var(--mc-warning); }
+.notice--danger, .markdown-alert-caution, .mc-callout--danger, .mc-callout--caution { --notice-tone: var(--mc-danger); }
+
+.notice h4, .mc-callout__title { margin-top: 0; color: var(--mc-heading); }
+.notice p:last-child, .mc-callout__body p:last-child { margin-bottom: 0; }
+
+.mc-callout__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  color: var(--notice-tone);
+}

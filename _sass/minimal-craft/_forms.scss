@@ -1,0 +1,45 @@
+fieldset {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  background: var(--mc-surface);
+}
+
+legend { padding: 0 0.5rem; font-weight: 700; color: var(--mc-heading); }
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: var(--mc-text-sm);
+  font-weight: 600;
+  color: var(--mc-heading);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  background: var(--mc-bg);
+  color: var(--mc-text);
+  border: 1px solid var(--mc-border-strong);
+  border-radius: var(--mc-radius-sm);
+  transition: border-color var(--mc-transition), box-shadow var(--mc-transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--mc-accent);
+  box-shadow: 0 0 0 3px var(--mc-accent-soft);
+}
+
+input[type="range"] { accent-color: var(--mc-accent); width: 100%; cursor: pointer; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--mc-accent); }

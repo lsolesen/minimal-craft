@@ -1,0 +1,210 @@
+/*!
+ * Minimal Craft 1.0.0 — Zero-jQuery Vanilla JS Core
+ * Built on Minimal Mistakes (MIT License)
+ */
+(() => {
+  'use strict';
+
+  // 1. Light / Dark Theme Toggle
+  const root = document.documentElement;
+  const themeBtn = document.querySelector('.theme__toggle');
+  if (themeBtn) {
+    const syncPressed = () =>
+      themeBtn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+    syncPressed();
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('mc-theme', next); } catch {}
+      syncPressed();
+    });
+  }
+
+  // 2. Greedy Navigation (ResizeObserver)
+  const nav = document.getElementById('site-nav');
+  if (nav) {
+    const visible = nav.querySelector('.visible-links');
+    const hidden = nav.querySelector('.hidden-links');
+    const toggle = nav.querySelector('.greedy-nav__toggle');
+    const breaks = [];
+
+    const updateNav = () => {
+      if (!visible || !hidden || !toggle) return;
+      const logoW = nav.querySelector('.site-logo')?.offsetWidth || 0;
+      const titleW = nav.querySelector('.site-title')?.offsetWidth || 0;
+      const actionsW = nav.querySelector('.masthead__actions')?.offsetWidth || 0;
+      const available = nav.clientWidth - logoW - titleW - actionsW - 48;
+
+      while (visible.scrollWidth > available && visible.children.length > 0) {
+        breaks.push(visible.scrollWidth);
+        hidden.prepend(visible.lastElementChild);
+      }
+      while (breaks.length > 0 && available > breaks[breaks.length - 1] && hidden.children.length > 0) {
+        visible.append(hidden.firstElementChild);
+        breaks.pop();
+      }
+
+      const hasHidden = hidden.children.length > 0;
+      toggle.classList.toggle('hidden', !hasHidden);
+      if (!hasHidden) {
+        hidden.classList.add('hidden');
+        toggle.classList.remove('close');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    toggle?.addEventListener('click', () => {
+      const open = hidden.classList.toggle('hidden') === false;
+      toggle.classList.toggle('close', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !hidden.classList.contains('hidden')) {
+        hidden.classList.add('hidden');
+        toggle.classList.remove('close');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateNav).observe(nav);
+    } else {
+      window.addEventListener('resize', updateNav);
+    }
+    updateNav();
+  }
+
+  // 3. Search Overlay + Cmd/Ctrl+K
+  const searchPanel = document.querySelector('.search-content');
+  const openSearch = () => {
+    if (!searchPanel) return;
+    searchPanel.classList.add('is--visible');
+    searchPanel.setAttribute('aria-hidden', 'false');
+    document.dispatchEvent(new CustomEvent('mc:search-open'));
+    setTimeout(() => searchPanel.querySelector('input')?.focus(), 60);
+  };
+  const closeSearch = () => {
+    if (!searchPanel) return;
+    searchPanel.classList.remove('is--visible');
+    searchPanel.setAttribute('aria-hidden', 'true');
+  };
+
+  document.querySelectorAll('.search__toggle').forEach((btn) => btn.addEventListener('click', openSearch));
+  document.querySelector('.search__close')?.addEventListener('click', closeSearch);
+  searchPanel?.addEventListener('click', (e) => {
+    if (e.target === searchPanel) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchPanel?.classList.contains('is--visible')) {
+        closeSearch();
+      } else {
+        openSearch();
+      }
+    } else if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
+
+  // 4. TOC Scroll Spy (IntersectionObserver)
+  const tocLinks = [...document.querySelectorAll('.sidebar__right .toc__menu a[href^="#"]')];
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const headingMap = new Map();
+    tocLinks.forEach((a) => {
+      const id = decodeURIComponent(a.hash.slice(1));
+      const target = document.getElementById(id);
+      if (target) headingMap.set(target, a);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach((l) => l.classList.remove('active'));
+          headingMap.get(entry.target)?.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    headingMap.forEach((_, heading) => io.observe(heading));
+  }
+
+  // 5. YouTube Facade Click-to-Load (privacy-enhanced nocookie embed)
+  document.querySelectorAll('.youtube-player').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = el.dataset.id;
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      el.replaceWith(iframe);
+    });
+  });
+
+  // 6. Native <dialog> Lightbox (replaces Magnific Popup)
+  const imgLinks = [...document.querySelectorAll('.page__content a[href], figure a[href]')].filter((a) =>
+    /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(a.getAttribute('href') || '') && a.querySelector('img')
+  );
+  if (imgLinks.length && 'HTMLDialogElement' in window) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'mc-lightbox';
+    dlg.innerHTML = '<button class="mc-lightbox__close" type="button" aria-label="Close">&times;</button><figure class="mc-lightbox__figure"><img class="mc-lightbox__img" alt=""><figcaption class="mc-lightbox__caption"></figcaption></figure>';
+    document.body.appendChild(dlg);
+    const dlgImg = dlg.querySelector('.mc-lightbox__img');
+    const dlgCap = dlg.querySelector('.mc-lightbox__caption');
+    dlg.querySelector('.mc-lightbox__close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    imgLinks.forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        dlgImg.src = a.href;
+        dlgImg.alt = a.querySelector('img')?.alt || '';
+        dlgCap.textContent = a.title || dlgImg.alt || '';
+        dlg.showModal();
+      });
+    });
+  }
+
+  // 7. Copy Link Button
+  document.querySelectorAll('.mc-copy-link').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url || location.href);
+        const span = btn.querySelector('span');
+        if (!span) return;
+        const orig = span.textContent;
+        span.textContent = btn.dataset.copiedLabel || 'Copied!';
+        setTimeout(() => { span.textContent = orig; }, 2000);
+      } catch {}
+    });
+  });
+
+  // 8. Copy Code Button (opt-in via enable_copy_code_button: true)
+  if (window.enable_copy_code_button) {
+    document.querySelectorAll('div.highlighter-rouge, figure.highlight').forEach((block) => {
+      const code = block.querySelector('code');
+      if (!code) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mc-copy-code';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+        } catch {}
+      });
+      block.appendChild(btn);
+    });
+  }
+
+  // 9. Classic Author Sidebar Follow Dropdown
+  document.querySelector('.author__urls-wrapper button')?.addEventListener('click', (e) => {
+    document.querySelector('.author__urls')?.classList.toggle('is--visible');
+    e.currentTarget.classList.toggle('open');
+  });
+})();

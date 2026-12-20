@@ -1,0 +1,38 @@
+{%- assign locale = include.locale | default: site.locale -%}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    {% assign i = 1 %}
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ '/' | relative_url }}" itemprop="item"><span itemprop="name">{{ site.data.ui-text[locale].breadcrumb_home_label | default: "Home" }}</span></a>
+      <meta itemprop="position" content="{{ i }}" />
+    </li>
+
+    {%- assign categories = page.category | default: page.categories -%}
+    {%- if site.data.breadcrumbs and categories and categories.size > 0 -%}
+      {%- for category in categories -%}
+        {%- assign crumb = site.data.breadcrumbs[category] -%}
+        {%- if crumb and page.url != crumb.url -%}
+          {%- assign i = i | plus: 1 -%}
+          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ crumb.url | relative_url }}" itemprop="item"><span itemprop="name">{{ crumb.title }}</span></a>
+            <meta itemprop="position" content="{{ i }}" />
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign crumbs = page.url | split: '/' -%}
+      {%- for crumb in crumbs offset: 1 -%}
+        {%- unless forloop.last -%}
+          {%- assign i = i | plus: 1 -%}
+          {%- assign crumb_limit = forloop.index | plus: 1 -%}
+          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{% for c in crumbs limit: crumb_limit %}{{ c }}/{% endfor %}" itemprop="item"><span itemprop="name">{{ crumb | replace: '-', ' ' | capitalize }}</span></a>
+            <meta itemprop="position" content="{{ i }}" />
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    <li class="current" aria-current="page">{{ page.title | markdownify | strip_html | truncate: 48 }}</li>
+  </ol>
+</nav>

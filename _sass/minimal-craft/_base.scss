@@ -1,0 +1,114 @@
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--mc-font-heading);
+  color: var(--mc-heading);
+  font-weight: 750;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--mc-text-3xl); margin-top: 0; }
+h2 { font-size: var(--mc-text-2xl); }
+h3 { font-size: var(--mc-text-xl); }
+h4 { font-size: var(--mc-text-lg); }
+h5, h6 { font-size: var(--mc-text-base); }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--mc-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--mc-transition);
+}
+
+a:hover { color: var(--mc-accent-hover); }
+
+ul, ol {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  padding-inline-start: 1.5rem;
+}
+
+li { margin-bottom: 0.35rem; }
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.25rem;
+  border-inline-start: 4px solid var(--mc-accent);
+  background: var(--mc-surface);
+  border-radius: 0 var(--mc-radius) var(--mc-radius) 0;
+  color: var(--mc-text);
+  font-style: italic;
+}
+
+blockquote p:last-child { margin-bottom: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--mc-border);
+  margin: 2.25rem 0;
+}
+
+code, kbd, pre, samp { font-family: var(--mc-font-mono); }
+
+:not(pre) > code {
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  background: var(--mc-code-bg);
+  border-radius: var(--mc-radius-sm);
+  border: 1px solid var(--mc-border);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.78em;
+  line-height: 1.2;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border-strong);
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 var(--mc-border-strong);
+}
+
+figure { margin: 1.75rem 0; }
+figure img { border-radius: var(--mc-radius); }
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--mc-text-sm);
+  color: var(--mc-text-muted);
+}
+
+.mc-icon {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+
+.skip-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.screen-reader-shortcut {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--mc-heading);
+  color: var(--mc-bg);
+  border-radius: var(--mc-radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.screen-reader-shortcut:focus { top: 1rem; }

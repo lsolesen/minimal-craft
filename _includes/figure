@@ -1,0 +1,18 @@
+{%- assign img_width = include.width | default: "800" -%}
+{%- assign img_width_2x = img_width | times: 2 -%}
+{%- capture img_src -%}{% include img-url.html src=include.image_path width=img_width %}{%- endcapture -%}
+{%- capture img_src_2x -%}{% include img-url.html src=include.image_path width=img_width_2x %}{%- endcapture -%}
+
+<figure class="{{ include.class }}">
+  <img src="{{ img_src | strip }}"
+       {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+         srcset="{{ img_src | strip }} {{ img_width }}w, {{ img_src_2x | strip }} {{ img_width_2x }}w"
+         sizes="(max-width: {{ img_width }}px) 100vw, {{ img_width }}px"
+       {% endif %}
+       alt="{% if include.alt %}{{ include.alt | escape }}{% endif %}"
+       loading="{{ include.loading | default: 'lazy' }}"
+       decoding="async">
+  {%- if include.caption -%}
+    <figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>
+  {%- endif -%}
+</figure>

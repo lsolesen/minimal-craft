@@ -1,0 +1,52 @@
+{% assign locale = include.locale | default: site.locale %}
+<script>
+(function () {
+  var scriptLoaded = false;
+  function loadCSS(src) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = src;
+    document.head.appendChild(link);
+  }
+  function loadSearch() {
+    if (scriptLoaded) return;
+    scriptLoaded = true;
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/instantsearch.js@2.3.3/dist/instantsearch.min.js';
+    script.addEventListener('load', function () {
+      var search = instantsearch({
+        appId: '{{ site.algolia.application_id }}',
+        apiKey: '{{ site.algolia.search_only_api_key }}',
+        indexName: '{{ site.algolia.index_name }}',
+        searchParameters: { restrictSearchableAttributes: ['title', 'content'] }
+      });
+      var hitTemplate = function (hit) {
+        var hl = hit._highlightResult || {};
+        var title = (hl.title && hl.title.value) || hit.title || '';
+        var content = (hl.html && hl.html.value) || '';
+        return '<div class="list__item"><article class="archive__item"><h2 class="archive__item-title"><a href="{{ site.baseurl }}' + hit.url + '">' + title + '</a></h2><div class="archive__item-excerpt">' + content + '</div></article></div>';
+      };
+      search.addWidget(instantsearch.widgets.searchBox({
+        container: '.search-searchbar',
+        {% unless site.algolia.powered_by == false %}poweredBy: true,{% endunless %}
+        placeholder: {{ site.data.ui-text[locale].search_placeholder_text | default: "Enter your search term..." | jsonify }}
+      }));
+      search.addWidget(instantsearch.widgets.hits({
+        container: '.search-hits',
+        templates: {
+          item: hitTemplate,
+          empty: {{ site.data.ui-text[locale].search_algolia_no_results | default: "No results" | jsonify }}
+        }
+      }));
+      if (!search.started) search.start();
+    });
+    document.body.appendChild(script);
+    loadCSS('https://cdn.jsdelivr.net/npm/instantsearch.js@2.3.3/dist/instantsearch.min.css');
+    loadCSS('https://cdn.jsdelivr.net/npm/instantsearch.js@2.3.3/dist/instantsearch-theme-algolia.min.css');
+  }
+  document.addEventListener('mc:search-open', loadSearch);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (document.querySelector('.archive .search-searchbar')) loadSearch();
+  });
+})();
+</script>

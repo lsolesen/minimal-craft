@@ -1,0 +1,14 @@
+---
+layout: archive
+---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale -%}
+{%- assign docs = site[page.collection] | where: "tags", page.taxonomy | where_exp: "item", "item.hidden != true" -%}
+{%- assign entries_layout = page.entries_layout | default: "grid" -%}
+
+{{ content }}
+
+<div class="entries-{{ entries_layout }}">
+  {%- for post in docs -%}
+    {% include archive-single.html locale=locale post=post type=entries_layout %}
+  {%- endfor -%}
+</div>

@@ -1,0 +1,77 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- if page.header.overlay_filter contains "gradient" -%}
+  {%- capture overlay_filter -%}{{ page.header.overlay_filter }}{%- endcapture -%}
+{%- elsif page.header.overlay_filter contains "rgba" -%}
+  {%- capture overlay_filter -%}linear-gradient({{ page.header.overlay_filter }}, {{ page.header.overlay_filter }}){%- endcapture -%}
+{%- elsif page.header.overlay_filter -%}
+  {%- capture overlay_filter -%}linear-gradient(rgba(0, 0, 0, {{ page.header.overlay_filter }}), rgba(0, 0, 0, {{ page.header.overlay_filter }})){%- endcapture -%}
+{%- endif -%}
+
+{%- assign image_description = page.header.image_description | default: page.title | markdownify | strip_html | strip_newlines | escape_once -%}
+
+<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
+  {% if page.header.overlay_color %}style="background-color: {{ page.header.overlay_color }};"{% endif %}>
+
+  {% if page.header.overlay_image %}
+    {% capture hero_800 %}{% include img-url.html src=page.header.overlay_image width="800" %}{% endcapture %}
+    {% capture hero_1600 %}{% include img-url.html src=page.header.overlay_image width="1600" %}{% endcapture %}
+    <img src="{{ hero_1600 | strip }}"
+         {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+         srcset="{{ hero_800 | strip }} 800w, {{ hero_1600 | strip }} 1600w"
+         sizes="100vw"
+         {% endif %}
+         alt="{{ image_description }}"
+         class="page__hero-bg-img"
+         fetchpriority="high"
+         decoding="async">
+  {% endif %}
+
+  {% if overlay_filter %}
+    <div class="page__hero-filter" style="background-image: {{ overlay_filter }};"></div>
+  {% endif %}
+
+  {% if page.header.overlay_color or page.header.overlay_image %}
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        {% if paginator and site.paginate_show_page_num %}
+          {{ site.title }}{% unless paginator.page == 1 %} {{ site.data.ui-text[locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}
+        {% else %}
+          {{ page.title | default: site.title | markdownify | remove: "<p>" | remove: "</p>" }}
+        {% endif %}
+      </h1>
+      {% if page.tagline %}
+        <p class="page__lead">{{ page.tagline | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+      {% elsif page.header.show_overlay_excerpt != false and page.excerpt %}
+        <p class="page__lead">{{ page.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+      {% endif %}
+      {% include page__meta.html locale=locale %}
+      {% if page.header.cta_url %}
+        <p><a href="{{ page.header.cta_url | relative_url }}" class="btn btn--light-outline btn--large">{{ page.header.cta_label | default: site.data.ui-text[locale].more_label | default: "Learn More" }}</a></p>
+      {% endif %}
+      {% if page.header.actions %}
+        <p class="page__hero-actions">
+        {% for action in page.header.actions %}
+          {% assign first_char = action.url | slice: 0, 1 %}
+          <a href="{% if first_char == '#' %}{{ action.url }}{% else %}{{ action.url | relative_url }}{% endif %}" class="btn btn--light-outline btn--large">{{ action.label | default: site.data.ui-text[locale].more_label | default: "Learn More" }}</a>
+        {% endfor %}
+        </p>
+      {% endif %}
+    </div>
+  {% elsif page.header.image %}
+    {% capture hdr_800 %}{% include img-url.html src=page.header.image width="800" %}{% endcapture %}
+    {% capture hdr_1400 %}{% include img-url.html src=page.header.image width="1400" %}{% endcapture %}
+    <img src="{{ hdr_1400 | strip }}"
+         {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+         srcset="{{ hdr_800 | strip }} 800w, {{ hdr_1400 | strip }} 1400w"
+         sizes="100vw"
+         {% endif %}
+         alt="{{ image_description }}"
+         class="page__hero-image"
+         fetchpriority="high"
+         decoding="async">
+  {% endif %}
+
+  {% if page.header.caption %}
+    <span class="page__hero-caption">{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+  {% endif %}
+</div>

@@ -1,0 +1,31 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- assign max_related = include.limit | default: site.related_posts_limit | default: 4 -%}
+{%- assign primary_category = page.categories.first -%}
+{%- assign count = 0 -%}
+
+<section class="page__related" aria-label="{{ site.data.ui-text[locale].related_label | default: 'You May Also Enjoy' }}">
+  {% include before-related.html %}
+  <h2 class="page__related-title">{{ site.data.ui-text[locale].related_label | default: "You May Also Enjoy" }}</h2>
+  <div class="grid__wrapper">
+    {%- if primary_category and site.categories[primary_category] -%}
+      {%- for post in site.categories[primary_category] -%}
+        {%- if post.id != page.id and post.hidden != true and count < max_related -%}
+          {% include archive-single.html locale=locale post=post type="grid" %}
+          {%- assign count = count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if count < max_related -%}
+      {%- assign fallback_posts = include.posts | default: site.posts -%}
+      {%- for post in fallback_posts -%}
+        {%- if post.id != page.id and post.hidden != true and count < max_related -%}
+          {%- unless primary_category and post.categories contains primary_category -%}
+            {% include archive-single.html locale=locale post=post type="grid" %}
+            {%- assign count = count | plus: 1 -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>

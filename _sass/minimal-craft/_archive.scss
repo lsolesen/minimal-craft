@@ -1,0 +1,153 @@
+.archive__subtitle {
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  font-size: var(--mc-text-xl);
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.entries-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.entries-list .archive__item {
+  padding: 1.25rem;
+  background: var(--mc-surface-elevated);
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  transition: border-color var(--mc-transition), box-shadow var(--mc-transition);
+}
+
+.entries-list .archive__item:hover {
+  border-color: var(--mc-border-strong);
+  box-shadow: var(--mc-shadow-sm);
+}
+
+.entries-grid,
+.grid__wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1.25rem;
+}
+
+.grid__item { container-type: inline-size; display: flex; }
+
+.grid__item .archive__item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--mc-surface-elevated);
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  overflow: hidden;
+  box-shadow: var(--mc-shadow-sm);
+  transition: transform var(--mc-transition), box-shadow var(--mc-transition), border-color var(--mc-transition);
+}
+
+.grid__item .archive__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--mc-border-strong);
+  box-shadow: var(--mc-shadow-md);
+}
+
+.archive__item-teaser {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--mc-surface-muted);
+}
+
+.archive__item-teaser img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 350ms ease;
+}
+
+.grid__item .archive__item:hover .archive__item-teaser img { transform: scale(1.03); }
+
+.archive__item-badge {
+  position: absolute;
+  top: 0.65rem;
+  inset-inline-end: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--badge-color, var(--mc-heading));
+  background: color-mix(in oklch, var(--mc-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-full);
+  box-shadow: var(--mc-shadow-sm);
+}
+
+.grid__item .archive__item-content {
+  padding: 1.1rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.archive__item-category {
+  margin: 0 0 0.35rem;
+  font-size: var(--mc-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mc-accent);
+}
+
+.archive__item-title { margin: 0 0 0.45rem; font-size: var(--mc-text-lg); line-height: 1.3; }
+.archive__item-title a { color: var(--mc-heading); text-decoration: none; }
+.archive__item-title a:hover { color: var(--mc-accent); }
+
+.archive__item-excerpt {
+  margin: 0.55rem 0 0;
+  font-size: var(--mc-text-sm);
+  color: var(--mc-text-muted);
+  line-height: 1.55;
+}
+
+.feature__wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.feature__item--left,
+.feature__item--right,
+.feature__item--center { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+  .feature__item--left .archive__item,
+  .feature__item--right .archive__item {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .feature__item--right .archive__item { grid-template-columns: 1.35fr 1fr; }
+  .feature__item--right .archive__item-teaser { order: 2; }
+}
+
+.feature__item--center .archive__item { max-width: 720px; margin-inline: auto; text-align: center; }
+.feature__wrapper .archive__item-teaser { border-radius: var(--mc-radius); margin-bottom: 1rem; }
+.feature__item--left .archive__item-teaser,
+.feature__item--right .archive__item-teaser { margin-bottom: 0; }
+
+.archive__item-caption {
+  position: absolute;
+  bottom: 0.4rem;
+  inset-inline-end: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+}

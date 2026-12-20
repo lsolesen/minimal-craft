@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="{{ '/pagefind/pagefind-ui.css' | relative_url }}">
+<script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}" defer></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var initPagefind = function () {
+      var target = document.getElementById('mc-pagefind-search');
+      if (!target || target.dataset.initialized || typeof PagefindUI === 'undefined') return;
+      target.dataset.initialized = 'true';
+      new PagefindUI({
+        element: '#mc-pagefind-search',
+        showSubResults: true,
+        showImages: false
+      });
+    };
+    initPagefind();
+    document.addEventListener('mc:search-open', initPagefind);
+  });
+</script>

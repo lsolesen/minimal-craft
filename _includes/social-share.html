@@ -1,0 +1,24 @@
+{%- assign locale = include.locale | default: site.locale -%}
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_title = page.title | markdownify | strip_html | strip -%}
+
+<section class="page__share" aria-label="{{ site.data.ui-text[locale].share_on_label | default: 'Share on' }}">
+  <h4 class="page__share-title">{{ site.data.ui-text[locale].share_on_label | default: "Share on" }}</h4>
+  <div class="page__share-buttons">
+    <a href="https://bsky.app/intent/compose?text={{ share_title | url_encode }}%20{{ share_url | url_encode }}" class="btn btn--bluesky" target="_blank" rel="noopener noreferrer">
+      {% include icon.html name="bluesky" %}<span>Bluesky</span>
+    </a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">
+      {% include icon.html name="linkedin" %}<span>LinkedIn</span>
+    </a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" class="btn btn--facebook" target="_blank" rel="noopener noreferrer">
+      {% include icon.html name="facebook" %}<span>Facebook</span>
+    </a>
+    <a href="https://x.com/intent/tweet?{% if site.twitter.username %}via={{ site.twitter.username | url_encode }}&{% endif %}text={{ share_title | url_encode }}%20{{ share_url | url_encode }}" class="btn btn--x" target="_blank" rel="noopener noreferrer">
+      {% include icon.html name="x" %}<span>X</span>
+    </a>
+    <button type="button" class="btn btn--inverse mc-copy-link" data-url="{{ share_url }}" data-copied-label="{{ site.data.ui-text[locale].link_copied_label | default: 'Copied!' }}">
+      {% include icon.html name="copy" %}<span>{{ site.data.ui-text[locale].copy_link_label | default: "Copy link" }}</span>
+    </button>
+  </div>
+</section>

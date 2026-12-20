@@ -1,0 +1,39 @@
+---
+layout: archive
+---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale -%}
+{%- assign docs = site[page.collection] | where_exp: "item", "item.hidden != true" -%}
+{%- assign tags = docs | map: 'tags' | uniq | sort -%}
+
+{{ content }}
+
+<ul class="taxonomy__index">
+  {% for tag in tags %}
+    {% assign count = 0 %}
+    {% for post in docs %}
+      {% if post.tags contains tag %}{% assign count = count | plus: 1 %}{% endif %}
+    {% endfor %}
+    {% if count > 0 %}
+    <li>
+      <a href="#{{ tag | slugify }}">
+        <strong>{{ tag }}</strong> <span class="taxonomy__count">{{ count }}</span>
+      </a>
+    </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+{% for tag in tags %}
+  <section id="{{ tag | slugify }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ tag }}</h2>
+    <div class="entries-{{ entries_layout }}">
+      {% for post in docs %}
+        {% if post.tags contains tag %}
+          {% include archive-single.html locale=locale post=post type=entries_layout %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
+  </section>
+{% endfor %}

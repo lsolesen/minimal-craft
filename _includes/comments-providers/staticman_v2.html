@@ -1,0 +1,39 @@
+{% assign locale = include.locale | default: site.locale %}
+{% if site.repository and site.comments.staticman.branch %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('new_comment');
+    if (!form) return;
+    var submitBtn = document.getElementById('comment-form-submit');
+    var notice = document.querySelector('.page__comments-form .js-notice');
+    var noticeText = document.querySelector('.page__comments-form .js-notice-text');
+
+    function showAlert(msg, ok) {
+      if (!notice || !noticeText) return;
+      notice.classList.remove('hidden', 'notice--danger', 'notice--success');
+      notice.classList.add(ok ? 'notice--success' : 'notice--danger');
+      noticeText.textContent = msg;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.classList.add('disabled');
+      if (submitBtn) submitBtn.textContent = {{ site.data.ui-text[locale].loading_label | default: "Loading..." | jsonify }};
+      var body = new URLSearchParams(new FormData(form));
+      fetch(form.action, {
+        method: form.method || 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Request failed');
+        if (submitBtn) submitBtn.textContent = {{ site.data.ui-text[locale].comment_btn_submitted | default: "Submitted" | jsonify }};
+        showAlert({{ site.data.ui-text[locale].comment_success_msg | default: "Thanks for your comment! It will show on the site once it has been approved." | jsonify }}, true);
+      }).catch(function () {
+        if (submitBtn) submitBtn.textContent = {{ site.data.ui-text[locale].comment_btn_submit | default: "Submit Comment" | jsonify }};
+        showAlert({{ site.data.ui-text[locale].comment_error_msg | default: "Sorry, there was an error with your submission." | jsonify }}, false);
+        form.classList.remove('disabled');
+      });
+    });
+  });
+</script>
+{% endif %}

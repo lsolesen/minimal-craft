@@ -1,0 +1,120 @@
+---
+layout: default
+---
+{%- assign locale = page.locale | default: layout.locale | default: site.locale -%}
+
+<div id="main" role="main" class="single-modern-wrap">
+  <article class="page page--modern h-entry" itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      {% assign breadcrumbs_enabled = site.breadcrumbs %}
+      {% if page.breadcrumbs != null %}{% assign breadcrumbs_enabled = page.breadcrumbs %}{% endif %}
+      {% if page.url != "/" and breadcrumbs_enabled %}
+        {% unless paginator %}{% include breadcrumbs.html locale=locale %}{% endunless %}
+      {% endif %}
+
+      <header class="page__header-modern">
+        {% assign category = page.category | default: page.categories | first %}
+        {% if category %}
+          <p class="page__eyebrow">{{ category }}</p>
+        {% endif %}
+
+        {% if page.title %}
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
+        {% endif %}
+
+        {% if page.tagline %}
+          <p class="page__lead-excerpt">{{ page.tagline | markdownify | strip_html }}</p>
+        {% elsif page.excerpt and page.header.show_overlay_excerpt != false %}
+          <p class="page__lead-excerpt">{{ page.excerpt | markdownify | strip_html }}</p>
+        {% endif %}
+
+        {% include page__meta.html locale=locale %}
+
+        {% assign lead_image = page.header.image_inline | default: page.header.image | default: page.header.overlay_image | default: page.header.teaser %}
+        {% if lead_image and page.header.hide_lead_image != true %}
+          {% capture lead_800 %}{% include img-url.html src=lead_image width="800" %}{% endcapture %}
+          {% capture lead_1200 %}{% include img-url.html src=lead_image width="1200" %}{% endcapture %}
+          <figure class="page__lead-image">
+            <img src="{{ lead_1200 | strip }}"
+                 {% if site.image_cdn and site.image_cdn != "" and jekyll.environment != "development" %}
+                 srcset="{{ lead_800 | strip }} 800w, {{ lead_1200 | strip }} 1200w"
+                 sizes="(max-width: 900px) 100vw, 900px"
+                 {% endif %}
+                 alt="{{ page.header.image_description | default: page.title | markdownify | strip_html | escape }}"
+                 fetchpriority="high"
+                 decoding="async">
+            {% if page.header.caption %}
+              <figcaption>{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+      </header>
+
+      <div class="page__body-grid{% if page.toc %}{% unless page.classes contains 'wide' %} has-toc{% endunless %}{% endif %}">
+        <section class="page__content e-content" itemprop="text">
+          {% if page.toc %}
+            <details class="collapsible-toc{% unless page.classes contains 'wide' %} collapsible-toc--mobile-only{% endunless %}">
+              <summary class="nav__title">
+                {% include icon.html name="list" %}
+                <span>{{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</span>
+                {% include icon.html name="chevron-down" class="collapsible-toc__chevron" %}
+              </summary>
+              <nav class="toc" aria-label="Table of contents">
+                {% include toc.html sanitize=true html=content h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
+              </nav>
+            </details>
+          {% endif %}
+
+          {{ content }}
+
+          {% if page.link %}
+            <div class="page__ext-link"><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>
+          {% endif %}
+
+          {% include after-article-content.html %}
+
+          {% unless page.author_card == false %}
+            {% if page.author_card or site.author_card != false %}
+              {% include author-card.html locale=locale %}
+            {% endif %}
+          {% endunless %}
+        </section>
+
+        {% if page.toc %}
+          {% unless page.classes contains "wide" %}
+            <aside class="sidebar__right{% if page.toc_sticky %} sticky{% endif %}">
+              <nav class="toc" aria-label="Table of contents">
+                <header><h4 class="nav__title">{% include icon.html name="list" %} {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
+                {% include toc.html sanitize=true html=content h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
+              </nav>
+            </aside>
+          {% endunless %}
+        {% endif %}
+      </div>
+
+      <footer class="page__meta page__footer-meta">
+        {% include page__taxonomy.html locale=locale %}
+        {% include page__date.html locale=locale %}
+      </footer>
+
+      {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
+
+      {% include post_pagination.html locale=locale %}
+    </div>
+
+    {% if site.comments.provider and page.comments %}
+      {% if jekyll.environment == 'production' %}
+        {% include comments.html locale=locale %}
+      {% endif %}
+    {% endif %}
+  </article>
+
+  {% if page.id and page.related %}
+    {% include page__related.html locale=locale %}
+  {% endif %}
+</div>

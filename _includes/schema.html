@@ -1,0 +1,114 @@
+{%- assign locale = include.locale | default: site.locale | default: "en" -%}
+{%- assign site_root = '/' | absolute_url -%}
+{%- assign page_abs = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign publisher_id = site_root | append: "#publisher" -%}
+{%- assign website_id = site_root | append: "#website" -%}
+{%- assign webpage_id = page_abs | append: "#webpage" -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": {% if site.social.type == "Organization" %}"Organization"{% else %}"Person"{% endif %},
+      "@id": {{ publisher_id | jsonify }},
+      "name": {{ site.social.name | default: site.name | default: site.title | jsonify }},
+      "url": {{ site_root | jsonify }}{% if site.logo %},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ site.logo | absolute_url | jsonify }}
+      }{% endif %}{% if site.social.links %},
+      "sameAs": {{ site.social.links | jsonify }}{% endif %}{% if site.editorial_policy_url %},
+      "publishingPrinciples": {{ site.editorial_policy_url | absolute_url | jsonify }}{% endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site_root | jsonify }},
+      "name": {{ site.title | default: site.name | jsonify }},
+      "description": {{ site.description | default: "" | strip_html | strip_newlines | strip | jsonify }},
+      "inLanguage": {{ locale | replace: '_', '-' | jsonify }},
+      "publisher": { "@id": {{ publisher_id | jsonify }} }
+    },
+    {
+      "@type": "WebPage",
+      "@id": {{ webpage_id | jsonify }},
+      "url": {{ page_abs | jsonify }},
+      "name": {{ seo_title | default: page.title | default: site.title | jsonify }},
+      "description": {{ seo_description | default: "" | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "inLanguage": {{ locale | replace: '_', '-' | jsonify }}{% if page.date %},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }}{% endif %}{% if page.last_modified_at or page.date %},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }}{% endif %}{% if page.about %},
+      "about": {
+        "@type": "Thing",
+        "name": {{ page.about.name | jsonify }}{% if page.about.url %},
+        "url": {{ page.about.url | absolute_url | jsonify }}{% endif %}
+      }{% endif %}
+    }
+    {%- if og_type == "article" -%}
+    ,{
+      "@type": "Article",
+      "@id": {{ page_abs | append: "#article" | jsonify }},
+      "mainEntityOfPage": { "@id": {{ webpage_id | jsonify }} },
+      "headline": {{ page.title | markdownify | strip_html | strip_newlines | strip | jsonify }},
+      "description": {{ seo_description | default: "" | jsonify }},
+      "inLanguage": {{ locale | replace: '_', '-' | jsonify }},
+      "isAccessibleForFree": true,
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }}{% if page.tags and page.tags.size > 0 %},
+      "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %}{% if page_large_image %},
+      "image": [{{ page_large_image | jsonify }}]{% endif %}{% if author and author.name %},
+      "author": {
+        "@type": "Person",
+        "name": {{ author.name | jsonify }}{% if author.home %},
+        "url": {{ author.home | absolute_url | jsonify }}{% endif %}{% if author.bio %},
+        "description": {{ author.bio | markdownify | strip_html | strip_newlines | strip | jsonify }}{% endif %}{% if author.avatar %},
+        "image": {
+          "@type": "ImageObject",
+          "url": {{ author.avatar | absolute_url | jsonify }}
+        }{% endif %}
+      }{% endif %},
+      "publisher": { "@id": {{ publisher_id | jsonify }} }
+    }
+    {%- endif -%}
+    {%- if page.faq and page.faq.size > 0 -%}
+    ,{
+      "@type": "FAQPage",
+      "@id": {{ page_abs | append: "#faq" | jsonify }},
+      "mainEntity": [
+        {%- for item in page.faq -%}
+        {
+          "@type": "Question",
+          "name": {{ item.question | strip_html | strip | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.answer | markdownify | strip_html | strip_newlines | strip | jsonify }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+    {%- if page.tools and page.tools.size > 0 -%}
+      {%- for tool in page.tools -%}
+      {%- assign tool_slug = tool.title | slugify -%}
+      ,{
+        "@type": "WebApplication",
+        "@id": {{ page_abs | append: "#" | append: tool_slug | jsonify }},
+        "name": {{ tool.title | jsonify }},
+        "description": {{ tool.description | default: "" | jsonify }},
+        "applicationCategory": {{ tool.category | default: site.default_tool_category | default: "UtilityApplication" | jsonify }},
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": {{ tool.currency | default: site.currency | default: "DKK" | jsonify }}
+        },
+        "isPartOf": { "@id": {{ webpage_id | jsonify }} }
+      }
+      {%- endfor -%}
+    {%- endif -%}
+  ]
+}
+</script>

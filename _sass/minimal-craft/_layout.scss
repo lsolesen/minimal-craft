@@ -1,0 +1,24 @@
+.initial-content { flex: 1 0 auto; }
+
+#main {
+  width: min(100%, var(--mc-max-width));
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--mc-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  #main:has(> .sidebar) {
+    grid-template-columns: var(--mc-sidebar-width) minmax(0, 1fr);
+  }
+}
+
+.layout--splash #main { display: block; }
+
+.wide .page__content,
+.layout--splash .page__content {
+  max-width: 100%;
+}
