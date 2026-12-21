@@ -12,42 +12,27 @@ search: false
 {%- assign search_btn_label = nf.search_label | default: site.data.ui-text[locale].not_found_search_label | default: "Søg på sitet" -%}
 
 {%- if nf.overlay_image -%}
-<div class="page__hero--overlay" style="background-color: #0f172a; background-image: linear-gradient(rgba(15, 23, 42, {{ nf.overlay_filter | default: 0.45 }}), rgba(15, 23, 42, {{ nf.overlay_filter | default: 0.45 }})), url('{{ nf.overlay_image | relative_url }}'); margin-bottom: 2rem; border-radius: var(--mc-radius-lg);">
-  <div class="wrapper" style="padding-block: clamp(2.5rem, 6vw, 4.5rem);">
-    <h1 id="page-title" class="page__title" itemprop="headline">{{ nf_title }}</h1>
-    <p class="page__lead">{{ nf_intro }}</p>
-    <p style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
-      {%- if nf.search_button != false and site.search == true -%}
-        <button type="button" class="btn btn--primary btn--large search__toggle">{{ search_btn_label }}</button>
-      {%- endif -%}
-      {%- if nf.actions and nf.actions.size > 0 -%}
-        {%- for act in nf.actions -%}
-          <a href="{{ act.url | relative_url }}" class="btn {{ act.btn_class | default: 'btn--light-outline' }} btn--large">{{ act.label }}</a>
-        {%- endfor -%}
-      {%- elsif nf.home_button != false -%}
-        <a href="{{ '/' | relative_url }}" class="btn btn--light-outline btn--large">{{ home_label }}</a>
-      {%- endif -%}
-    </p>
+  {%- assign filter_val = nf.overlay_filter | default: 0.45 -%}
+  <div class="page__hero--overlay" style="background-color: #0f172a;">
+    <img src="{{ nf.overlay_image | relative_url }}" alt="{{ nf_title | escape }}" class="page__hero-bg-img" fetchpriority="high" decoding="async">
+    <div class="page__hero-filter" style="background-image: linear-gradient(rgba(15, 23, 42, {{ filter_val }}), rgba(15, 23, 42, {{ filter_val }}));"></div>
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">{{ nf_title }}</h1>
+      <p class="page__lead">{{ nf_intro }}</p>
+      <p class="page__hero-actions">
+        {%- if nf.search_button != false and site.search == true -%}
+          <button type="button" class="btn btn--primary btn--large search__toggle">{{ search_btn_label }}</button>
+        {%- endif -%}
+        {%- if nf.actions and nf.actions.size > 0 -%}
+          {%- for act in nf.actions -%}
+            <a href="{{ act.url | relative_url }}" class="btn {{ act.btn_class | default: 'btn--light-outline' }} btn--large">{{ act.label }}</a>
+          {%- endfor -%}
+        {%- elsif nf.home_button != false -%}
+          <a href="{{ '/' | relative_url }}" class="btn btn--light-outline btn--large">{{ home_label }}</a>
+        {%- endif -%}
+      </p>
+    </div>
   </div>
-</div>
-{%- else -%}
-<div style="text-align: center; max-width: 640px; margin: 2rem auto 3rem;">
-  <h1 id="page-title" class="page__title">{{ nf_title }}</h1>
-  <p style="font-size: var(--mc-text-lg); color: var(--mc-text-muted); margin-bottom: 1.5rem;">{{ nf_intro }}</p>
-  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
-    {%- if nf.search_button != false and site.search == true -%}
-      <button type="button" class="btn btn--primary btn--large search__toggle">{{ search_btn_label }}</button>
-    {%- endif -%}
-    {%- if nf.home_button != false -%}
-      <a href="{{ '/' | relative_url }}" class="btn btn--inverse btn--large">{{ home_label }}</a>
-    {%- endif -%}
-    {%- if nf.actions and nf.actions.size > 0 -%}
-      {%- for act in nf.actions -%}
-        <a href="{{ act.url | relative_url }}" class="btn {{ act.btn_class | default: 'btn--info' }} btn--large">{{ act.label }}</a>
-      {%- endfor -%}
-    {%- endif -%}
-  </div>
-</div>
 {%- endif -%}
 
 {%- if nf.featured_tag -%}
