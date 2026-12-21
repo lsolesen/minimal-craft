@@ -1,0 +1,8 @@
+{%- if site.pwa.favicons != false -%}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+{%- if site.pwa.safari_pinned_tab -%}
+<link rel="mask-icon" href="{{ site.pwa.safari_pinned_tab | relative_url }}" color="{{ site.pwa.safari_tab_color | default: '#0f766e' }}">
+{%- endif -%}
+{%- endif -%}
