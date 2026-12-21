@@ -4,8 +4,13 @@
   {%- assign append_title = " " | append: title_separator | append: " " | append: site.title -%}
 {%- endunless -%}
 
-{%- if page.title -%}
-  {%- assign page_title = page.title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once -%}
+{%- assign raw_page_title = page.title -%}
+{%- if raw_page_title == nil and page.url == "/404.html" -%}
+  {%- assign raw_page_title = site.not_found.title | default: site.data.ui-text[locale].not_found_title | default: "404" -%}
+{%- endif -%}
+
+{%- if raw_page_title -%}
+  {%- assign page_title = raw_page_title | replace: '|', '&#124;' | markdownify | strip_html | strip_newlines | escape_once -%}
 {%- else -%}
   {%- assign page_title = site.title | escape_once -%}
 {%- endif -%}
@@ -57,15 +62,33 @@
   {%- assign og_type = "website" -%}
 {%- endif -%}
 
+{%- assign min_words = site.sitemap.min_words | default: site.min_index_words | default: 0 | plus: 0 -%}
+{%- assign robots_tag = nil -%}
+{%- if page.robots -%}
+  {%- assign robots_tag = page.robots -%}
+{%- elsif page.sitemap == false or page.sitemap == "false" or page.has_full_article == false or page.url == "/404.html" -%}
+  {%- assign robots_tag = "noindex, follow" -%}
+{%- elsif min_words > 0 and page.sitemap != true -%}
+  {%- assign is_special = false -%}
+  {%- if page.url == "/" or page.layout == "splash" or page.layout == "home" or page.layout == "posts" or page.layout == "archive" or page.layout == "categories" or page.layout == "category" or page.layout == "tags" or page.layout == "tag" or page.layout == "collection" or page.layout == "collection-categories" or page.layout == "collection-tags" or page.layout == "collection-tag" or page.layout == "calculator" or page.layout == "frontpage" -%}
+    {%- assign is_special = true -%}
+  {%- elsif page.collection == nil -%}
+    {%- if page.content contains "archive-single" or page.content contains "exercise-grid" or page.content contains "feature_row" -%}
+      {%- assign is_special = true -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless is_special -%}
+    {%- assign word_count = page.content | default: "" | strip_html | number_of_words -%}
+    {%- if word_count < min_words -%}
+      {%- assign robots_tag = "noindex, follow" -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+
 <title>{{ seo_title }}{% if paginator and paginator.page > 1 %} {{ title_separator }} {{ site.data.ui-text[locale].page | default: "Page" }} {{ paginator.page }}{% endif %}</title>
 {% if seo_description %}<meta name="description" content="{{ seo_description }}">{% endif %}
 {% if author.name %}<meta name="author" content="{{ author.name | escape }}">{% endif %}
-
-{%- if page.robots -%}
-  <meta name="robots" content="{{ page.robots }}">
-{%- elsif page.sitemap == false -%}
-  <meta name="robots" content="noindex, follow">
-{%- endif -%}
+{% if robots_tag %}<meta name="robots" content="{{ robots_tag }}">{% endif %}
 
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:locale" content="{{ locale | replace: '-', '_' | default: 'en_US' }}">

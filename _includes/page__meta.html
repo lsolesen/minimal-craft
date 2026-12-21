@@ -1,7 +1,7 @@
 {%- assign locale = include.locale | default: site.locale -%}
 {%- assign document = post | default: page -%}
 {%- if document.read_time or document.show_date -%}
-  <p class="page__meta">
+  <p class="page__meta" data-pagefind-ignore="all">
     {%- assign show_meta_author = false -%}
     {%- unless include.type == "grid" -%}
       {%- assign author_key = document.author | default: document.authors[0] -%}

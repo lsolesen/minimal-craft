@@ -2,7 +2,7 @@
 {%- assign author_key = include.author | default: page.author | default: page.authors[0] -%}
 {%- assign author = site.data.authors[author_key] | default: include.author | default: site.author -%}
 {%- if author and author.name -%}
-<aside class="mc-author-card profile-card" itemscope itemtype="https://schema.org/Person">
+<aside data-pagefind-ignore="all" class="mc-author-card profile-card" itemscope itemtype="https://schema.org/Person">
   {%- if author.avatar -%}
   {%- if author.avatar contains "://" -%}{%- assign author_src = author.avatar -%}{%- else -%}{%- assign author_src =
   author.avatar | relative_url -%}{%- endif -%}

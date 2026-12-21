@@ -2,6 +2,8 @@
   {%- assign gallery = page[include.id] -%}
 {%- elsif include.images -%}
   {%- assign gallery = include.images -%}
+{%- elsif include.array -%}
+  {%- assign gallery = include.array -%}
 {%- else -%}
   {%- assign gallery = page.gallery -%}
 {%- endif -%}
@@ -30,8 +32,10 @@
 
 <figure class="{{ gallery_layout }} {{ include.class }}">
   {%- for img in gallery -%}
-    {%- capture img_src -%}{% include img-url.html src=img.image_path width=img_width %}{%- endcapture -%}
-    {%- capture img_src_2x -%}{% include img-url.html src=img.image_path width=img_width_2x %}{%- endcapture -%}
+    {%- assign raw_img = img.image_path | default: img.image -%}
+    {%- assign alt_text = img.alt | default: img.title | default: "" -%}
+    {%- capture img_src -%}{% include img-url.html src=raw_img width=img_width %}{%- endcapture -%}
+    {%- capture img_src_2x -%}{% include img-url.html src=raw_img width=img_width_2x %}{%- endcapture -%}
     {%- if img.url -%}
       <a href="{{ img.url | relative_url }}"{% if img.title %} title="{{ img.title | escape }}"{% endif %} class="image-popup">
         <img src="{{ img_src | strip }}"
@@ -39,7 +43,7 @@
                srcset="{{ img_src | strip }} {{ img_width }}w, {{ img_src_2x | strip }} {{ img_width_2x }}w"
                sizes="(max-width: 768px) 100vw, {{ img_width }}px"
              {% endif %}
-             alt="{% if img.alt %}{{ img.alt | escape }}{% endif %}"
+             alt="{{ alt_text | escape }}"
              loading="lazy"
              decoding="async">
       </a>
@@ -49,7 +53,7 @@
              srcset="{{ img_src | strip }} {{ img_width }}w, {{ img_src_2x | strip }} {{ img_width_2x }}w"
              sizes="(max-width: 768px) 100vw, {{ img_width }}px"
            {% endif %}
-           alt="{% if img.alt %}{{ img.alt | escape }}{% endif %}"
+           alt="{{ alt_text | escape }}"
            loading="lazy"
            decoding="async">
     {%- endif -%}

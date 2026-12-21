@@ -1,6 +1,6 @@
 {% assign locale = include.locale | default: site.locale %}
 {% if page.author_profile or layout.author_profile or page.sidebar %}
-  <div class="sidebar sticky">
+  <div class="sidebar sticky" data-pagefind-ignore="all">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html locale=locale %}{% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}

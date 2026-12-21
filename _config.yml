@@ -12,28 +12,49 @@ words_per_minute         : 200
 currency                 : "DKK"
 default_tool_category    : "UtilityApplication"
 
+sitemap:
+  min_words              : 0
+
+robots:
+  user_agent             : "*"
+  allow                  : []
+  disallow               : []
+  extra_lines            : []
+
+not_found:
+  search_button          : true
+  home_button            : true
+  recent_posts           : true
+  recent_limit           : 4
+  featured_tag           :
+  featured_limit         : 4
+  collection             :
+  collection_limit       : 4
+  blog_url               : "/blog/"
+  cards                  : []
+
 pwa:
-  enabled          : false
-  unregister       : false
-  allow_dev        : false
-  sw_path          : "/sw.js"
-  manifest_path    : "/manifest.webmanifest"
-  short_name       :
-  theme_color      : "#ffffff"
-  background_color : "#ffffff"
-  display          : "standalone"
-  cache_version    : "v1"
-  max_items        : 100
-  favicons         :
-  icon_192         : "/android-chrome-192x192.png"
-  icon_512         : "/android-chrome-512x512.png"
-  icon_maskable    :
-  safari_pinned_tab:
-  safari_tab_color : "#0f766e"
-  tile_color       :
-  precache_urls    :
+  enabled                : false
+  unregister             : false
+  allow_dev              : false
+  sw_path                : "/sw.js"
+  manifest_path          : "/manifest.webmanifest"
+  short_name             :
+  theme_color            : "#ffffff"
+  background_color       : "#ffffff"
+  display                : "standalone"
+  cache_version          : "v1"
+  max_items              : 100
+  favicons               :
+  icon_192               : "/android-chrome-192x192.png"
+  icon_512               : "/android-chrome-512x512.png"
+  icon_maskable          :
+  safari_pinned_tab      :
+  safari_tab_color       : "#0f766e"
+  tile_color             :
+  precache_urls          :
     - "/"
-  skip_paths       :
+  skip_paths             :
     - "/admin/"
     - "/assets/pdf/"
     - "/assets/images/"

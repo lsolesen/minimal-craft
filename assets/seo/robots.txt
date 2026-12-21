@@ -1,0 +1,23 @@
+---
+layout: none
+permalink: /robots.txt
+sitemap: false
+search: false
+---
+User-agent: {{ site.robots.user_agent | default: "*" }}
+{% if site.robots.allow and site.robots.allow.size > 0 -%}
+{% for path in site.robots.allow -%}
+Allow: {{ path }}
+{% endfor -%}
+{% endif -%}
+{% if site.robots.disallow and site.robots.disallow.size > 0 -%}
+{% for path in site.robots.disallow -%}
+Disallow: {{ path }}
+{% endfor -%}
+{% endif -%}
+{% if site.robots.extra_lines and site.robots.extra_lines.size > 0 -%}
+{% for line in site.robots.extra_lines -%}
+{{ line }}
+{% endfor -%}
+{% endif -%}
+Sitemap: {{ site.robots.sitemap_url | default: "/sitemap.xml" | absolute_url }}

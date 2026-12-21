@@ -1,0 +1,109 @@
+---
+layout: splash
+permalink: /404.html
+sitemap: false
+search: false
+---
+{%- assign locale = page.locale | default: site.locale -%}
+{%- assign nf = site.not_found -%}
+{%- assign nf_title = nf.title | default: site.data.ui-text[locale].not_found_title | default: "404 – Siden blev ikke fundet" -%}
+{%- assign nf_intro = nf.intro | default: site.data.ui-text[locale].not_found_intro | default: "Vi kunne ikke finde den side, du ledte efter. Brug søgningen eller udforsk indholdet nedenfor." -%}
+{%- assign home_label = nf.home_label | default: site.data.ui-text[locale].pwa_home_label | default: "Gå til forsiden" -%}
+{%- assign search_btn_label = nf.search_label | default: site.data.ui-text[locale].not_found_search_label | default: "Søg på sitet" -%}
+
+{%- if nf.overlay_image -%}
+<div class="page__hero--overlay" style="background-color: #0f172a; background-image: linear-gradient(rgba(15, 23, 42, {{ nf.overlay_filter | default: 0.45 }}), rgba(15, 23, 42, {{ nf.overlay_filter | default: 0.45 }})), url('{{ nf.overlay_image | relative_url }}'); margin-bottom: 2rem; border-radius: var(--mc-radius-lg);">
+  <div class="wrapper" style="padding-block: clamp(2.5rem, 6vw, 4.5rem);">
+    <h1 id="page-title" class="page__title" itemprop="headline">{{ nf_title }}</h1>
+    <p class="page__lead">{{ nf_intro }}</p>
+    <p style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
+      {%- if nf.search_button != false and site.search == true -%}
+        <button type="button" class="btn btn--primary btn--large search__toggle">{{ search_btn_label }}</button>
+      {%- endif -%}
+      {%- if nf.actions and nf.actions.size > 0 -%}
+        {%- for act in nf.actions -%}
+          <a href="{{ act.url | relative_url }}" class="btn {{ act.btn_class | default: 'btn--light-outline' }} btn--large">{{ act.label }}</a>
+        {%- endfor -%}
+      {%- elsif nf.home_button != false -%}
+        <a href="{{ '/' | relative_url }}" class="btn btn--light-outline btn--large">{{ home_label }}</a>
+      {%- endif -%}
+    </p>
+  </div>
+</div>
+{%- else -%}
+<div style="text-align: center; max-width: 640px; margin: 2rem auto 3rem;">
+  <h1 id="page-title" class="page__title">{{ nf_title }}</h1>
+  <p style="font-size: var(--mc-text-lg); color: var(--mc-text-muted); margin-bottom: 1.5rem;">{{ nf_intro }}</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+    {%- if nf.search_button != false and site.search == true -%}
+      <button type="button" class="btn btn--primary btn--large search__toggle">{{ search_btn_label }}</button>
+    {%- endif -%}
+    {%- if nf.home_button != false -%}
+      <a href="{{ '/' | relative_url }}" class="btn btn--inverse btn--large">{{ home_label }}</a>
+    {%- endif -%}
+    {%- if nf.actions and nf.actions.size > 0 -%}
+      {%- for act in nf.actions -%}
+        <a href="{{ act.url | relative_url }}" class="btn {{ act.btn_class | default: 'btn--info' }} btn--large">{{ act.label }}</a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{%- if nf.featured_tag -%}
+  {%- assign featured_posts = site.posts | where_exp: "p", "p.hidden != true" | where: "tags", nf.featured_tag -%}
+  {%- if featured_posts.size > 0 -%}
+    <h2>{{ nf.featured_heading | default: site.data.ui-text[locale].not_found_featured_heading | default: "Populære artikler" }}</h2>
+    <div class="grid__wrapper" style="margin-bottom: 2rem;">
+      {%- assign f_limit = nf.featured_limit | default: 4 -%}
+      {%- for post in featured_posts limit: f_limit -%}
+        {% include archive-single.html locale=locale post=post type="grid" %}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{%- if nf.collection and site[nf.collection] -%}
+  {%- assign col_docs = site[nf.collection] | where_exp: "p", "p.hidden != true" -%}
+  {%- if col_docs.size > 0 -%}
+    <h2>{{ nf.collection_heading | default: nf.collection | capitalize }}</h2>
+    <div class="grid__wrapper" style="margin-bottom: 1.5rem;">
+      {%- assign c_limit = nf.collection_limit | default: 4 -%}
+      {%- for post in col_docs limit: c_limit -%}
+        {% include archive-single.html locale=locale post=post type="grid" %}
+      {%- endfor -%}
+    </div>
+    {%- if nf.collection_cta_url and nf.collection_cta_label -%}
+      <p style="text-align: center; margin-bottom: 2.5rem;">
+        <a href="{{ nf.collection_cta_url | relative_url }}" class="btn btn--success btn--large">{{ nf.collection_cta_label }}</a>
+      </p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if nf.recent_posts != false and site.posts.size > 0 -%}
+  <h2>{{ nf.recent_heading | default: site.data.ui-text[locale].recent_posts | default: "Seneste indlæg" }}</h2>
+  <div class="grid__wrapper" style="margin-bottom: 1.5rem;">
+    {%- assign r_limit = nf.recent_limit | default: 4 -%}
+    {%- assign visible_posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+    {%- for post in visible_posts limit: r_limit -%}
+      {% include archive-single.html locale=locale post=post type="grid" %}
+    {%- endfor -%}
+  </div>
+  {%- if nf.blog_url -%}
+    <p style="text-align: center; margin-bottom: 2.5rem;">
+      <a href="{{ nf.blog_url | relative_url }}" class="btn btn--success btn--large">{{ nf.blog_cta_label | default: site.data.ui-text[locale].not_found_blog_cta | default: "Se alle indlæg" }}</a>
+    </p>
+  {%- endif -%}
+{%- endif -%}
+
+{%- if nf.cards and nf.cards.size > 0 -%}
+  {%- if nf.cards_heading -%}<h2>{{ nf.cards_heading }}</h2>{%- endif -%}
+  {% include feature_row rows=nf.cards %}
+{%- endif -%}
+
+{%- if nf.outro -%}
+  <div style="text-align: center; margin-top: 2rem;">
+    {{ nf.outro | markdownify }}
+  </div>
+{%- endif -%}

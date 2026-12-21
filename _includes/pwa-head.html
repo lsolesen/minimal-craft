@@ -11,9 +11,6 @@
 {%- if site.pwa.safari_pinned_tab -%}
 <link rel="mask-icon" href="{{ site.pwa.safari_pinned_tab | relative_url }}" color="{{ site.pwa.safari_tab_color | default: '#0f766e' }}">
 {%- endif -%}
-{%- if site.pwa.tile_color -%}
-<meta name="msapplication-TileColor" content="{{ site.pwa.tile_color }}">
-{%- endif -%}
 {%- endif -%}
 
 {%- if pwa_enabled -%}

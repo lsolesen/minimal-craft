@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.authors       = ["Lars Olesen", "Michael Rose"]
 
   spec.summary       = "A modern, zero-jQuery Jekyll 4 theme built on Minimal Mistakes."
-  spec.homepage      = "[https://github.com/lsolesen/minimal-craft](https://github.com/lsolesen/minimal-craft)"
+  spec.homepage      = "https://github.com/lsolesen/minimal-craft"
   spec.license       = "MIT"
 
   spec.metadata["plugin_type"] = "theme"

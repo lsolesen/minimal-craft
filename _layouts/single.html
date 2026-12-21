@@ -41,7 +41,7 @@ layout: default
       <div class="page__body-grid{% if page.toc %}{% unless page.classes contains 'wide' %} has-toc{% endunless %}{% endif %}">
         <section class="page__content e-content" itemprop="text">
           {% if page.toc %}
-            <details class="collapsible-toc{% unless page.classes contains 'wide' %} collapsible-toc--mobile-only{% endunless %}">
+            <details data-pagefind-ignore="all" class="collapsible-toc{% unless page.classes contains 'wide' %} collapsible-toc--mobile-only{% endunless %}">
               <summary class="nav__title">
                 {% include icon.html name="list" %}
                 <span>{{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</span>
@@ -68,7 +68,7 @@ layout: default
 
         {% if page.toc %}
           {% unless page.classes contains "wide" %}
-            <aside class="sidebar__right{% if page.toc_sticky %} sticky{% endif %}">
+            <aside data-pagefind-ignore="all" class="sidebar__right{% if page.toc_sticky %} sticky{% endif %}">
               <nav class="toc" aria-label="Table of contents">
                 <header><h4 class="nav__title">{% include icon.html name="list" %} {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
                 {% include toc.html sanitize=true html=content h_min=2 h_max=4 class="toc__menu" skip_no_ids=true %}
@@ -78,7 +78,7 @@ layout: default
         {% endif %}
       </div>
 
-      <footer class="page__meta page__footer-meta">
+      <footer data-pagefind-ignore="all" class="page__meta page__footer-meta">
         {% if site.data.ui-text[locale].meta_label %}
           <h4 class="page__meta-title">{{ site.data.ui-text[locale].meta_label }}</h4>
         {% endif %}

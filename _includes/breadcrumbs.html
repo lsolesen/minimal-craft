@@ -1,5 +1,5 @@
 {%- assign locale = include.locale | default: site.locale -%}
-<nav class="breadcrumbs" aria-label="Breadcrumb">
+<nav class="breadcrumbs" data-pagefind-ignore="all" aria-label="Breadcrumb">
   <ol itemscope itemtype="https://schema.org/BreadcrumbList">
     {% assign i = 1 %}
     <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">

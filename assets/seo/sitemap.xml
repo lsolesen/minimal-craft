@@ -1,0 +1,59 @@
+---
+layout: none
+permalink: /sitemap.xml
+sitemap: false
+search: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign min_words = site.sitemap.min_words | default: site.min_index_words | default: 0 | plus: 0 -%}
+{%- if site.documents -%}
+  {%- assign all_docs = site.html_pages | concat: site.documents | uniq -%}
+{%- else -%}
+  {%- assign all_docs = site.html_pages | concat: site.posts | uniq -%}
+{%- endif -%}
+{%- for doc in all_docs -%}
+  {%- assign doc_robots = doc.robots | default: "" | downcase -%}
+  {%- assign skip_doc = false -%}
+  {%- if doc.url == nil or doc.hidden == true or doc.sitemap == false or doc.sitemap == "false" or doc.has_full_article == false -%}
+    {%- assign skip_doc = true -%}
+  {%- elsif doc.url == "/404.html" or doc.url == "/404/" or doc.url contains "/page/" -%}
+    {%- assign skip_doc = true -%}
+  {%- elsif doc.layout == "redirect" or doc.redirect_to != nil -%}
+    {%- assign skip_doc = true -%}
+  {%- elsif doc_robots contains "noindex" or doc_robots contains "none" -%}
+    {%- assign skip_doc = true -%}
+  {%- elsif doc.url contains ".xml" or doc.url contains ".css" or doc.url contains ".js" or doc.url contains ".json" or doc.url contains ".webmanifest" or doc.url contains ".txt" -%}
+    {%- assign skip_doc = true -%}
+  {%- endif -%}
+  {%- unless skip_doc -%}
+    {%- assign include_doc = true -%}
+    {%- if min_words > 0 and doc.sitemap != true -%}
+      {%- assign is_special = false -%}
+      {%- if doc.url == "/" or doc.layout == "splash" or doc.layout == "home" or doc.layout == "posts" or doc.layout == "archive" or doc.layout == "categories" or doc.layout == "category" or doc.layout == "tags" or doc.layout == "tag" or doc.layout == "collection" or doc.layout == "collection-categories" or doc.layout == "collection-tags" or doc.layout == "collection-tag" or doc.layout == "calculator" or doc.layout == "frontpage" -%}
+        {%- assign is_special = true -%}
+      {%- elsif doc.collection == nil -%}
+        {%- if doc.content contains "archive-single" or doc.content contains "exercise-grid" or doc.content contains "feature_row" -%}
+          {%- assign is_special = true -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- unless is_special -%}
+        {%- assign word_count = doc.content | default: "" | strip_html | number_of_words -%}
+        {%- if word_count < min_words -%}
+          {%- assign include_doc = false -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {%- if include_doc %}
+  <url>
+    <loc>{{ doc.url | absolute_url | xml_escape }}</loc>
+    {%- if doc.last_modified_at %}
+    <lastmod>{{ doc.last_modified_at | date_to_xmlschema }}</lastmod>
+    {%- elsif doc.date %}
+    <lastmod>{{ doc.date | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor %}
+</urlset>

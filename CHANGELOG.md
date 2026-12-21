@@ -2,9 +2,10 @@
 
 ## 1.0.8 (2026-12-21)
 
-- **Opt-in PWA & Service Worker (`assets/pwa/sw.js`, `manifest.webmanifest`):** Configurable via `pwa:` in `_config.yml` (`enabled: false` by default) with Network-First HTML caching, automatic legacy worker cleanup, kill-switch (`pwa.unregister: true`), and file/hook override support.
-- **Extended `_includes/video`:** Added `youtube-playlist` (`[youtube-nocookie.com/embed/videoseries](https://youtube-nocookie.com/embed/videoseries)`), `own-youtube` facade alias, and optional `ezoic` placeholder support.
-- **Gemspec Fix:** Included `_config.yml` in `spec.files`.
+- **Standard SEO & Discovery (`assets/seo/robots.txt`, `sitemap.xml`, `404.html`):** Added configurable `robots.txt`, quality-filtered `sitemap.xml` (`sitemap.min_words`, synced with `noindex, follow` in `_includes/seo.html`), and a configurable `404.html` splash page (`not_found:` in `_config.yml`).
+- **Zero-Config Pagefind Indexing:** Added `data-pagefind-ignore="all"` to theme chrome and `search: false` pages so `pagefind --site _site` works without per-site `pagefind.yml`.
+- **Opt-in PWA (`assets/pwa/sw.js`, `manifest.webmanifest`):** Configurable via `pwa:` in `_config.yml`.
+- **Extended Media & Taxonomies:** Added `youtube-playlist`, `own-youtube`, and `ezoic` to `_includes/video`; `array=`/`img.image` and `fourth`/`fifth`/`sixth` grids to `gallery`; and `category` fallback in `collection-categories.html` / `category-list.html`.
 
 ## 1.0.7 (2026-12-20)
 
