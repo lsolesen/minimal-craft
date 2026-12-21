@@ -35,6 +35,7 @@ not_found:
 
 pwa:
   enabled                : false
+  favicons               : true
   unregister             : false
   allow_dev              : false
   sw_path                : "/sw.js"
@@ -55,9 +56,5 @@ pwa:
   precache_urls          :
     - "/"
   skip_paths             :
-    - "/admin/"
-    - "/assets/pdf/"
-    - "/assets/images/"
     - "/pagefind/"
-    - "/og-preview/"
-    - "/generate-image"
+

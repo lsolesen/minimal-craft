@@ -26,10 +26,10 @@ search: false
       "type": "image/png"
     }{% if site.pwa.icon_maskable %},
     {
-      "src": {{ site.pwa.icon_maskable | relative_url | jsonify }},
+      "src": {{ site.pwa.icon_maskable | default: "/maskable-icon-512x512.png" | relative_url | jsonify }},
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }{% endif %}
   ]
 }
