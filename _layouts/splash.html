@@ -1,11 +1,20 @@
 ---
 layout: default
 ---
-{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{%- assign locale = page.locale | default: layout.locale | default: site.locale -%}
+{%- assign nf_header = page.header -%}
+{%- if page.url == "/404.html" and site.not_found.overlay_image and nf_header == nil -%}
+  {%- capture nf_header_yml -%}
+overlay_image: {{ site.not_found.overlay_image | jsonify }}
+overlay_filter: {{ site.not_found.overlay_filter | default: 0.45 | jsonify }}
+caption: {{ site.not_found.overlay_caption | default: "" | jsonify }}
+  {%- endcapture -%}
+  {%- assign nf_header = nf_header_yml | yaml_parse -%}
+{%- endif -%}
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html locale=locale %}
-{% elsif page.header.video.id and page.header.video.provider %}
+{% if nf_header.overlay_color or nf_header.overlay_image or nf_header.image %}
+  {% include page__hero.html locale=locale header=nf_header %}
+{% elsif nf_header.video.id and nf_header.video.provider %}
   {% include page__hero_video.html %}
 {% endif %}
 
