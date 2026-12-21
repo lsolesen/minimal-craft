@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8 (2026-12-21)
+
+- **Opt-in PWA & Service Worker (`assets/pwa/sw.js`, `manifest.webmanifest`):** Configurable via `pwa:` in `_config.yml` (`enabled: false` by default) with Network-First HTML caching, automatic legacy worker cleanup, kill-switch (`pwa.unregister: true`), and file/hook override support.
+- **Extended `_includes/video`:** Added `youtube-playlist` (`[youtube-nocookie.com/embed/videoseries](https://youtube-nocookie.com/embed/videoseries)`), `own-youtube` facade alias, and optional `ezoic` placeholder support.
+- **Gemspec Fix:** Included `_config.yml` in `spec.files`.
+
 ## 1.0.7 (2026-12-20)
 
 - **Exact Hero Left-Rail Alignment:** Moved `padding-inline: var(--mc-gutter)` from `.page__hero--overlay` onto `.page__hero--overlay .wrapper` so hero headlines align to the exact same left pixel as the masthead logo, breadcrumbs, sidebar, and footer across all viewport widths.

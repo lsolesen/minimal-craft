@@ -11,3 +11,32 @@ related_posts_limit      : 4
 words_per_minute         : 200
 currency                 : "DKK"
 default_tool_category    : "UtilityApplication"
+
+pwa:
+  enabled          : false
+  unregister       : false
+  allow_dev        : false
+  sw_path          : "/sw.js"
+  manifest_path    : "/manifest.webmanifest"
+  short_name       :
+  theme_color      : "#ffffff"
+  background_color : "#ffffff"
+  display          : "standalone"
+  cache_version    : "v1"
+  max_items        : 100
+  favicons         :
+  icon_192         : "/android-chrome-192x192.png"
+  icon_512         : "/android-chrome-512x512.png"
+  icon_maskable    :
+  safari_pinned_tab:
+  safari_tab_color : "#0f766e"
+  tile_color       :
+  precache_urls    :
+    - "/"
+  skip_paths       :
+    - "/admin/"
+    - "/assets/pdf/"
+    - "/assets/images/"
+    - "/pagefind/"
+    - "/og-preview/"
+    - "/generate-image"

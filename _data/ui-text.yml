@@ -3,6 +3,10 @@
 # English (default)
 # -----------------
 en: &DEFAULT_EN
+  pwa_offline_title          : "You are offline"
+  pwa_offline_text           : "This page is not cached yet. Previously visited pages and tools remain available offline."
+  pwa_retry_label            : "Try again"
+  pwa_home_label             : "Go to homepage"
   theme_toggle_label         : "Toggle color theme"
   copy_link_label            : "Copy link"
   link_copied_label          : "Copied!"
@@ -1025,6 +1029,10 @@ vi-VN:
 # Danish
 # ------
 da: &DEFAULT_DA
+  pwa_offline_title          : "Du er offline"
+  pwa_offline_text           : "Denne side ligger ikke i cachen endnu. Tidligere besøgte sider og værktøjer kan fortsat åbnes offline."
+  pwa_retry_label            : "Prøv igen"
+  pwa_home_label             : "Gå til forsiden"
   theme_toggle_label         : "Skift lyst/mørkt tema"
   copy_link_label            : "Kopiér link"
   link_copied_label          : "Kopieret!"

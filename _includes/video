@@ -1,23 +1,30 @@
-{%- assign video_id = include.id -%}
-{%- assign video_provider = include.provider -%}
-{%- assign video_title = include.title | default: page.title | default: "Video" | strip_html | escape -%}
-{%- assign video_start = include.start -%}
+{%- assign ezoic = include.ezoic | default: "" -%}
+{%- if jekyll.environment == "production" and site.ads == "ezoic" and ezoic != "" -%}
+  <span id="{{ ezoic }}"></span>
+{%- else -%}
+  {%- assign video_id = include.id -%}
+  {%- assign video_provider = include.provider -%}
+  {%- assign video_title = include.title | default: page.title | default: "Video" | strip_html | escape -%}
+  {%- assign video_start = include.start -%}
 
-<div class="responsive-video-container">
-{% if video_provider == "vimeo" %}
-  <iframe src="https://player.vimeo.com/video/{{ video_id }}?dnt=true" title="{{ video_title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-{% elsif video_provider == "youtube" %}
-  <div class="youtube-player" data-id="{{ video_id }}" data-title="{{ video_title }}"{% if video_start %} data-start="{{ video_start }}"{% endif %}>
-    <a class="youtube-player__link" href="https://www.youtube.com/watch?v={{ video_id }}{% if video_start %}&amp;t={{ video_start }}s{% endif %}" rel="nofollow noopener noreferrer" aria-label="Afspil video: {{ video_title }}">
-      <img class="youtube-thumb" src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="{{ video_title }}">
-      <span class="play-button" aria-hidden="true"></span>
-    </a>
+  <div class="responsive-video-container">
+  {% if video_provider == "vimeo" %}
+    <iframe src="[https://player.vimeo.com/video/](https://player.vimeo.com/video/){{ video_id }}?dnt=true" title="{{ video_title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  {% elsif video_provider == "youtube" or video_provider == "own-youtube" %}
+    <div class="youtube-player" data-id="{{ video_id }}" data-title="{{ video_title }}"{% if video_start %} data-start="{{ video_start }}"{% endif %}>
+      <a class="youtube-player__link" href="[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=){{ video_id }}{% if video_start %}&amp;t={{ video_start }}s{% endif %}" rel="nofollow noopener noreferrer" aria-label="Afspil video: {{ video_title }}">
+        <img class="youtube-thumb" src="[https://i.ytimg.com/vi/](https://i.ytimg.com/vi/){{ video_id }}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="{{ video_title }}">
+        <span class="play-button" aria-hidden="true"></span>
+      </a>
+    </div>
+  {% elsif video_provider == "youtube-playlist" %}
+    <iframe src="[https://www.youtube-nocookie.com/embed/videoseries?list=](https://www.youtube-nocookie.com/embed/videoseries?list=){{ video_id }}&amp;rel=0" title="{{ video_title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+  {% elsif video_provider == "google-drive" %}
+    <iframe src="[https://drive.google.com/file/d/](https://drive.google.com/file/d/){{ video_id }}/preview" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+  {% elsif video_provider == "wistia-net" %}
+    <iframe src="[https://fast.wistia.net/embed/iframe/](https://fast.wistia.net/embed/iframe/){{ video_id }}?videoFoam=true" name="wistia_embed" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+  {% elsif video_provider == "facebook" %}
+    <iframe src="[https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/](https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/){{ video_id }}&amp;show_text=0" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
+  {% endif %}
   </div>
-{% elsif video_provider == "google-drive" %}
-  <iframe src="https://drive.google.com/file/d/{{ video_id }}/preview" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
-{% elsif video_provider == "wistia-net" %}
-  <iframe src="https://fast.wistia.net/embed/iframe/{{ video_id }}?videoFoam=true" name="wistia_embed" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
-{% elsif video_provider == "facebook" %}
-  <iframe src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/{{ video_id }}&show_text=0" title="{{ video_title }}" allowfullscreen loading="lazy"></iframe>
-{% endif %}
-</div>
+{%- endif -%}

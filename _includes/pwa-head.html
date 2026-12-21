@@ -1,0 +1,23 @@
+{%- assign pwa_enabled = site.pwa.enabled | default: false -%}
+{%- assign emit_favicons = site.pwa.favicons -%}
+{%- if emit_favicons == nil -%}
+  {%- assign emit_favicons = pwa_enabled -%}
+{%- endif -%}
+
+{%- if emit_favicons -%}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+{%- if site.pwa.safari_pinned_tab -%}
+<link rel="mask-icon" href="{{ site.pwa.safari_pinned_tab | relative_url }}" color="{{ site.pwa.safari_tab_color | default: '#0f766e' }}">
+{%- endif -%}
+{%- if site.pwa.tile_color -%}
+<meta name="msapplication-TileColor" content="{{ site.pwa.tile_color }}">
+{%- endif -%}
+{%- endif -%}
+
+{%- if pwa_enabled -%}
+{%- assign manifest_href = site.pwa.manifest_path | default: '/manifest.webmanifest' -%}
+<link rel="manifest" type="application/manifest+json" href="{{ manifest_href | relative_url }}">
+<meta name="theme-color" content="{{ site.pwa.theme_color | default: '#ffffff' }}">
+{%- endif -%}

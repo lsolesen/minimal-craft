@@ -1,0 +1,43 @@
+{%- assign run_pwa = false -%}
+{%- if jekyll.environment == "production" or site.pwa.allow_dev == true -%}
+  {%- assign run_pwa = true -%}
+{%- endif -%}
+
+{%- if run_pwa -%}
+  {%- if site.pwa.enabled == true -%}
+    {%- assign sw_href = site.pwa.sw_path | default: '/sw.js' | relative_url -%}
+    {%- assign sw_scope = '/' | relative_url -%}
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      var swUrl = new URL({{ sw_href | jsonify }}, location.origin).href;
+      var expectedScope = new URL({{ sw_scope | jsonify }}, location.origin).href;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) {
+          var scriptUrl = (reg.active && reg.active.scriptURL) || (reg.installing && reg.installing.scriptURL) || (reg.waiting && reg.waiting.scriptURL);
+          if (reg.scope !== expectedScope || (scriptUrl && scriptUrl !== swUrl)) {
+            reg.unregister();
+          }
+        });
+        return navigator.serviceWorker.register(swUrl, { scope: {{ sw_scope | jsonify }} });
+      }).catch(function () {});
+    });
+  }
+</script>
+  {%- elsif site.pwa.unregister == true -%}
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) { reg.unregister(); });
+      });
+      if ("caches" in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { caches.delete(k); });
+        });
+      }
+    });
+  }
+</script>
+  {%- endif -%}
+{%- endif -%}
